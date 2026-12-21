@@ -16,7 +16,9 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.03em;margin:
 .wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:0 16px 40px}
 b.s{color:#ffc4da;font-weight:700}
 .p{color:var(--accent);font-weight:500}
-.why .p{display:block;margin-bottom:2px}
+.why .p{display:block;margin-bottom:2px}.why .pi,.pi{display:inline}
+.n{color:var(--accent);font-weight:700}
+.monkey{display:inline-block;height:2.9em;width:auto;vertical-align:top;margin:-.15em 0 -1.6em 6px;position:relative}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 #snow i{position:absolute;top:-20px;color:#fff;font-style:normal;opacity:.75;animation:fall linear infinite;text-shadow:0 0 6px #ffd6e6}
 @keyframes fall{to{transform:translate(var(--dx),105vh) rotate(360deg)}}
@@ -41,7 +43,7 @@ b.s{color:#ffc4da;font-weight:700}
 .chips button{flex:none;font:700 13px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
 </style>
-<header class="top"><h1>ChriRssy x LuRcie's <span>GYMgerbread</span> Ginge 😝</h1><div class="memes"><p class="tiny">It's not typo it's <b>peak</b>.</p><img src="so-peak.jpg" alt="It's so peak meme" width="354" height="353"><img src="floating.jpg" alt="Floating blissfully in a rainbow sky with headphones" width="720" height="486"></div><p>Drag to spin, pinch or scroll to zoom. Tap a station.</p></header>
+<header class="top"><h1>ChriRssy x LuRcie's <span>GYMgerbread</span> Ginge 😝</h1><div class="memes"><p class="tiny">It's not typo it's <b>peak.</b></p><img src="so-peak.jpg" alt="It's so peak meme" width="354" height="353"><img src="floating.jpg" alt="Floating blissfully in a rainbow sky with headphones" width="720" height="486"></div><p>Drag to spin, pinch or scroll to zoom. Tap a station.</p></header>
 <div class="view" id="view"><div class="err" id="err">3D needs WebGL, which this browser has turned off. The parts lists below still work.</div><span class="hint">1 cookie man ≈ 10 cm tall</span></div>
 <div class="chips" id="chips" role="toolbar" aria-label="Stations"></div>
 
@@ -100,7 +102,7 @@ summary::after{content:"+";color:var(--accent)}details[open] summary::after{cont
 </div></div></details>
 
 <details id="dGlue"><summary>Glue: what to use</summary><div class="body">
-<p><b>Structure (walls, frames, benches): melted sugar.</b> Melt 1 cup white sugar in a pan on low heat until liquid. Dip an edge, press it on, and hold a few seconds. It turns into hard candy and stays put. Royal icing gets <b class=s>mogged</b>.</p>
+<p><b>Structure (walls, frames, benches): melted sugar.</b> Melt 1 cup white sugar in a pan on low heat until liquid. Dip an edge, press it on, and hold a few seconds. It turns into hard candy and stays put. Royal icing gets <b class=s>mogged.</b></p>
 <p class="warn"><b>It is far hotter than boiling water.</b> Real <b class=s>cortisol spike</b> territory. Never touch it. Dip with tongs or hold the cookie by the far end, and keep a bowl of cold water nearby for fingers. Reheat on low if it thickens.</p>
 <p><b>Small joints and decorating: royal icing</b> (icing sugar + meringue powder + water). It is slower to set but easy to pipe. Use your tub icing only for decoration, since it never fully hardens.</p>
 <p><b>Make your own with icing sugar:</b></p><ul><li><b>Royal icing (glue):</b> 4 cups icing sugar + 3 tbsp meringue powder + 5 tbsp warm water, beaten stiff. Dries rock hard.</li><li><b>No meringue powder?</b> 1 pasteurized egg white + 1½ cups icing sugar + a pinch of salt + 1 tsp lemon juice, beaten to stiff peaks.</li><li><b>Quick glaze (decoration only):</b> icing sugar + a few drops of water, thick enough to pipe. It sets firm on top but stays weak, so don't trust it to hold weight.</li></ul>
@@ -114,7 +116,7 @@ summary::after{content:"+";color:var(--accent)}details[open] summary::after{cont
 <li>Tall machines first: leg press, captain's chair, chest fly.</li>
 <li>Benches, then place the men.</li>
 <li>Thread Lifesavers onto pretzel sticks, then decorate with icing.</li>
-<li>Last: sift icing sugar over everything for gym chalk and snow on the walls. <b class=s>Cozymaxxing</b>.</li>
+<li>Last: sift icing sugar over everything for gym chalk and snow on the walls. <b class=s>Cozymaxxing.</b></li>
 </ol></div></details>
 </div>
 
@@ -126,28 +128,28 @@ const ST=[
 {id:'gym',n:'Whole gym',pos:[0,0,0]},
 {id:'fly',cam:[1.5,4.2,6.5],n:'Chest fly',pos:[-6.5,0,-3.4],why:'<span class=p>Pec-<b class=s>maxxing</b> so he can <b class=s>mog</b> the mirror.</span> Seated, elbows on pads, squeeze the arms together.',
  pcs:[['graham','Graham cracker','back pad'],['wafer','Wafer on a sugar cube','seat'],['cane','2 candy canes','swinging arms, hooked over the top beam'],['pretzel','Pretzel rods','frame + top beam'],['gummy','Gummies','elbow pads'],['wafer','Stacked wafers','weight stack'],['lic','Licorice lace','cable']],
- steps:['Glue a sugar cube, a wafer seat on it, and a graham back pad behind.','Pretzel frame: 2 uprights and a top beam. Hang a candy cane from the beam by its hook on each side, straight end down to a gummy pad.','Snap the man at shoulders and elbows so the forearms point forward onto the pads. If one snaps wrong, don\'t <b class=s>crash out</b>: you have spares.']},
-{id:'press',cam:[0.6,5.6,5.4],n:'Leg press',pos:[-1.4,0,-3.6],why:'<span class=p><b class=s>Hey, were you gonna skip leg day?</b> No. For <b class=s>uncs and ladies</b><b class=s>, leg day is NOT optional.</b></span> Lie back at 45° and push the sled with your feet.',
+ steps:['Glue a sugar cube, a wafer seat on it, and a graham back pad behind.','Pretzel frame: 2 uprights and a top beam. Hang a candy cane from the beam by its hook on each side, straight end down to a gummy pad.','Snap the man at shoulders and elbows so the forearms point forward onto the pads. If one snaps wrong, don\'t <b class=s>crash out:</b> you have spares.']},
+{id:'press',cam:[0.6,5.6,5.4],n:'Leg press',pos:[-1.4,0,-3.6],why:'<span class="p">Hey yo, <b class=s>were you gonna skip leg day?</b> Nah man, for uncs and ladies, <b class=s>leg day was NEVER optional</b> 😼</span> Lie back at 45° and push the sled with your feet.',
  pcs:[['pretzel','2 pretzel rods','45° rails'],['graham','Graham cracker','back rest'],['graham','Half graham','foot plate'],['life','Lifesavers on a pretzel stick','plates'],['pretzel','Pretzel rods','support frame']],
  steps:['Glue the rails onto a 45° support (pretzel rods or a Rice Krispie wedge). Slowest joint, do it first.','Back rest along the low end, foot plate square to the rails at the high end.','Snap the legs at hip and knee so the feet land flat on the plate.']},
-{id:'raise',cam:[-5.8,2.4,1.6],ty:2.3,n:'Ab leg raise',pos:[3.2,0,-3.6],why:'<span class=p>Abs are the <b class=s>main quest</b>, never the <b class=s>side quest.</b> 😋 where\'s my 12 pack?</span> Forearms on rests, knees pulled up, back on a Fuzzy Peach.',
+{id:'raise',cam:[-5.8,2.4,1.6],ty:2.3,n:'Ab leg raise',pos:[3.2,0,-3.6],why:'<span class="p">Hear me out, abs are the <b class=s>main quest,</b> never the <b class=s>side quest.</b> 😋 Now where\'re my 12 packs?<img class=monkey src=monkey.png alt="Thinking monkey"></span> Forearms on rests, knees pulled up, back on a Fuzzy Peach.',
  pcs:[['pretzel','Pretzel rods','uprights + base'],['peach','1 Maynards Fuzzy Peach','dome back pad, lying flat'],['graham','Half graham','backing plate'],['wafer','Wafers','forearm rests'],['gummy','Gummies','hand grips'],['sugar','Wafer on sugar cubes','step']],
  steps:['Stand 2 uprights in thick glue on 2 floor runners, with a half graham glued between them as a backing plate.','Glue one Fuzzy Peach flat on the graham, rounded side out, at the height of his back. Add a wafer rest each side at elbow height.','Glue the man on: back to pad, forearms on rests, knees bent up 90°.']},
-{id:'tree',cam:[-2.4,3.2,5],n:'Plate rack',pos:[6.9,0,-3.8],why:'<span class=p><b class=s>A plate on your toe is NOT your canon event.</b></span> Where the plates live between sets. Flat stacks on short posts, so nothing tips over.',
+{id:'tree',cam:[-2.4,3.2,5],n:'Plate rack',pos:[6.9,0,-3.8],why:'Flat stacks on short posts, <span class="p pi">so nothing tips over, and a plate on your toe is NOT your <b class=s>canon event.</b></span> Where the plates live between sets.',
  pcs:[['graham','Half graham cracker','base, lying flat'],['pretzel','3 short pretzel sticks','posts, standing up'],['life','Lifesavers','plates, stacked flat']],
  steps:['Glue a half graham flat on the floor.','Stand 3 pretzel-stick pieces (about 3 cm) upright on it in blobs of glue. Let them set.','Drop Lifesavers down over the posts. Gravity holds them, no glue needed.']},
 {id:'thrust',cam:[2,3.4,6.5],n:'Hip thrust',pos:[-5.4,0,2],why:'<span class=p>Damn if you can do 4 plates, every rep is <b class=s>aura farming.</b> Don\'t skip the Bulgarian though, because we need tomorrow\'s walk to be <b class=s>RDL = Really Dramatic Limp.</b> 👵🫣</span> Upper back on the bench, bar on the hips, drive up.',
  pcs:[['wafer','4 stacked wafers','bench'],['pretzel','Pretzel stick','bar'],['life','Lifesavers','plates'],['marsh','Marshmallow','hip pad'],['ginger','Gingerbread man','knees snapped to 90°']],
  steps:['Glue the wafer stack.','Lay the man with shoulders on the bench edge. Hide a sugar cube under his hips to hold the bridge.','Rest the bar on his hips: Lifesavers on the ends, marshmallow in the middle.']},
-{id:'bench',cam:[3.4,5,4.2],n:'Bench press',pos:[-0.3,0,2],why:'<span class=p>The spotter is his <b class=s>twin.</b> Look how jolly dawg is.</span> Lying flat, pressing the bar up. Chest and triceps.',
+{id:'bench',cam:[3.4,5,4.2],n:'Bench press',pos:[-0.3,0,2],why:'<span class="p">The spotter is his <b class=s>twin.</b> Look how jolly this dawg is.</span> Lying flat, pressing the bar up. Chest and triceps.',
  pcs:[['wafer','Wafer on sugar-cube legs','bench'],['pretzel','Pretzel stick','bar'],['life','Lifesavers','plates'],['gummy','Pretzel rods + gummy hooks','rack'],['ginger','Second man','spotter']],
  steps:['Two sugar cubes per leg, wafer on top.','Snap the lifter\'s arms at the shoulder so they point straight up; glue the bar to his hands.','Stand the spotter at the head end with a toothpick in his back. <span class=p>Pipe a smile: pure <b class=s>everything hallelujah</b> energy.</span>']},
-{id:'crush',cam:[0.4,5.8,3.4],n:'Crushed',pos:[2.1,0,2.5],why:'<span class=p>Are you <b class=s>egolifting</b>?</span> <span class=p>Failed rep, no spotter. He was <b class=s>LARPing</b> as a powerlifter and now he\'s <b class=s>cooked.</b> <b class=s>His saxophone was getting louder fs man.</b></span>',
+{id:'crush',cam:[0.4,5.8,3.4],n:'Crushed',pos:[2.1,0,2.5],why:'<span class="p">Now queen, are you <b class=s>egolifting?</b></span><span class="p">Failed rep, no spotter. He was <b class=s>LARPing</b> as a powerlifter and now he\'s <b class=s>cooked.</b> His saxophone was getting louder fs.</span>',
  pcs:[['ginger','Gingerbread man','whole, lying flat'],['icing','Icing','XX eyes and a frown'],['pretzel','Pretzel stick','bar'],['life','Lifesavers','3 per side']],
  steps:['Pipe XX eyes and a frown with icing. Lay him face up on the floor, arms and legs spread.','Thread 3 Lifesavers on each end of a pretzel stick.','Rest the bar across his chest with a dot of icing so it stays.']},
-{id:'curl',cam:[1.5,3.2,7.6],ty:2.3,n:'Bicep curl',pos:[4.4,0,2],why:'<span class=p><b class=s>Sleeper build</b>: looks like a <b class=s>cookie</b>, curls like a <b class=s>beast.</b> That\'s the goal ladies 💅😌.</span> Do <b class=s>6-7</b> reps, hand gesture included. Standing, elbow bent, dumbbell up to the shoulder. Biceps.',
+{id:'curl',cam:[1.5,3.2,7.6],ty:2.3,n:'Bicep curl',pos:[4.4,0,2],why:'<span class=p><b class=s>Sleeper build:</b> look like a <b class=s>cookie,</b> curl like a <b class=s>beast.</b> That\'s the goal ladies 💅😌.</span> Do <b class=s>6-7</b> reps, hand gesture included. Standing, elbow bent, dumbbell up to the shoulder. Biceps.',
  pcs:[['pretzel','Short pretzel stick','dumbbell handle'],['life','2 Lifesavers per end','dumbbell weights'],['kitkat','Kit Kat','dumbbell rack'],['ginger','Gingerbread man','one elbow snapped and bent up']],
- steps:['Snap a pretzel stick into 3 cm pieces and thread 2 Lifesavers on each end.','Snap one arm at the elbow and glue the forearm pointing up.','Glue a dumbbell into each hand and line spares up on the Kit Kat rack. Instant <b class=s>aura</b>.']}
+ steps:['Snap a pretzel stick into 3 cm pieces and thread 2 Lifesavers on each end.','Snap one arm at the elbow and glue the forearm pointing up.','Glue a dumbbell into each hand and line spares up on the Kit Kat rack. Instant <b class=s>aura.</b>']}
 ];
 
 /* Cards and chips */
@@ -156,7 +158,7 @@ let go=()=>{};
 function show(i){
   const s=ST[i];
   chips.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-  if(s.id==='gym'){card.innerHTML=`<h2>The whole gym</h2><p class="why"><b class=s>Everything hallelujah</b>: 8 stations on a board about 55 × 35 cm, with graham walls on 3 sides and the front open. Tap a station above for its pieces and steps. Every weight plate is a Lifesaver. The ab man drinks <b class=s>protein slop</b>.</p><ul class="pcs">${ST.slice(1).map((t,k)=>`<li><span class="sw" style="background:${COL.ginger}"></span>${String(k+1).padStart(2,'0')} ${t.n}</li>`).join('')}</ul>`;}
+  if(s.id==='gym'){card.innerHTML=`<h2>The whole gym</h2><p class="why">8 stations on a board about 55 × 35 cm, with graham walls on 3 sides and the front open. Tap a station above for its pieces and steps. Every weight plate is a Lifesaver. <span class="p pi">Everybody here drinks <b class=s>gingerbread-flavoured protein slop.</b></span></p><ul class="pcs">${ST.slice(1).map((t,k)=>`<li><span class="sw" style="background:${COL.ginger}"></span>${String(k+1).padStart(2,'0')} ${t.n}</li>`).join('')}</ul>`;}
   else card.innerHTML=`<h2><i>${String(i).padStart(2,'0')}</i>${s.n}</h2><p class="why">${s.why}</p><ul class="pcs">${s.pcs.map(([c,a,b])=>`<li><span class="sw" style="background:${COL[c]}"></span><span><b>${a}</b> <em>${b}</em></span></li>`).join('')}</ul><ol>${s.steps.map(t=>`<li>${t}</li>`).join('')}</ol>`;
   go(i);
 }
@@ -335,6 +337,9 @@ window.__gym={S,cam,ctl,R,views,stop:()=>{goal=null}};
 }
 try{if(!window.THREE||!THREE.OrbitControls)throw new Error('three missing');start3D();}catch(e){console.error(e);document.getElementById('err').style.display='grid';}
 (()=>{const sn=document.getElementById('snow');const red=matchMedia('(prefers-reduced-motion: reduce)').matches;for(let i=0;i<44;i++){const f=document.createElement('i');f.textContent=Math.random()<.6?'❄':'•';const side=Math.max(28,(innerWidth-820)/2),x=Math.random()*side*.9;f.style.left=(Math.random()<.5?x:innerWidth-x-14)+'px';f.style.fontSize=(8+Math.random()*16)+'px';f.style.setProperty('--dx',(Math.random()*80-40)+'px');f.style.animationDuration=(9+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*20)+'s';if(red)f.style.top=Math.random()*100+'vh';sn.appendChild(f);}})();
+function paintNums(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/\d/.test(n.nodeValue)&&!n.parentElement.closest('i,button,script,style,.n,summary')?1:2});const L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(t=>{const f=document.createElement('span');f.innerHTML=t.nodeValue.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]).replace(/\+?\d+(?:[-–]\d+)?(?:\s?[×x]\s?\d+)?°?/g,m=>`<span class=n>${m}</span>`);t.replaceWith(...f.childNodes);});}
+const _show=show;show=i=>{_show(i);paintNums(card);};
+document.querySelectorAll('details .body').forEach(paintNums);
 show(0);
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
