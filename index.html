@@ -242,6 +242,9 @@ function sign(lines,w,h,pos,ry,big){const FONT='"Black Ops One", Impact, "Arial 
 sign(['In this town, everybody goes out partying except us.','HUSS HUSS HUSS.'],17,2,[0,3.12,-5.92],0,true);
 sign(['NO PAIN','NO GAIN'],7,2.6,[-8.92,2.6,-.9],Math.PI/2,true);
 sign(['LOCK IN','DAWG'],7,2.6,[8.92,2.6,-.3],-Math.PI/2,true);
+{const heartT=tex(128,128,(g)=>{g.translate(64,70);g.beginPath();g.moveTo(0,34);g.bezierCurveTo(-60,-6,-40,-58,0,-24);g.bezierCurveTo(40,-58,60,-6,0,34);g.closePath();g.fillStyle='#ff6f9c';g.fill();g.lineWidth=6;g.strokeStyle='#fff8ee';g.stroke();g.beginPath();g.ellipse(-22,-20,8,5,-.6,0,Math.PI*2);g.fillStyle='rgba(255,255,255,.6)';g.fill();});
+ const hm=new THREE.MeshStandardMaterial({map:heartT,transparent:true,roughness:.5,depthWrite:false});
+ for(const [x,zc,ry] of [[-8.9,-.9,Math.PI/2],[8.9,-.3,-Math.PI/2]])for(const d of[-3.1,3.1]){const h=new THREE.Mesh(new THREE.PlaneGeometry(1.3,1.3),hm);h.position.set(x,2.6,zc+d);h.rotation.y=ry;S.add(h);}}
 {const c=document.createElement('canvas');c.width=640;c.height=320;const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
  const draw=()=>{const g=c.getContext('2d');g.clearRect(0,0,640,320);g.fillStyle='#fff';g.strokeStyle='#ff6f9c';g.lineWidth=10;g.beginPath();g.roundRect?g.roundRect(20,20,600,210,90):g.rect(20,20,600,210);g.fill();g.stroke();g.beginPath();g.moveTo(150,222);g.lineTo(90,305);g.lineTo(230,222);g.closePath();g.fill();g.stroke();g.fillStyle='#fff';g.fillRect(140,212,100,16);
   g.fillStyle='#3a1f14';let fs=96;g.font=fs+'px Chewy, "Comic Sans MS", cursive';while(g.measureText('HUSS HUSS HUSS').width>520){fs-=4;g.font=fs+'px Chewy, "Comic Sans MS", cursive';}g.textAlign='center';g.textBaseline='middle';g.fillText('HUSS HUSS HUSS',320,128);t.needsUpdate=true;};
