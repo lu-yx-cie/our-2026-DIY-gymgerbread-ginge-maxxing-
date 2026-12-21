@@ -93,9 +93,9 @@ summary::after{content:"+";color:var(--accent)}details[open] summary::after{cont
 <label><input type="checkbox" id="c9"><span>White granulated sugar <em>1 cup, for glue</em></span></label>
 <label><input type="checkbox" id="c18"><span>2 candy canes <em>chest fly arms</em></span></label>
 <label><input type="checkbox" id="c10"><span>Sugar cubes <em>bench and seat legs</em></span></label>
-<label><input type="checkbox" id="c11"><span>Licorice laces <em>cable on the chest fly</em></span></label>
+<label><input type="checkbox" id="c11"><span>Twizzlers Pull 'n' Peel <em>peel off thin strands: chest fly cable, headphone bands</em></span></label>
 <label><input type="checkbox" id="c12"><span>Kit Kat <em>dumbbell rack</em></span></label>
-<label><input type="checkbox" id="c13"><span>Marshmallows <em>hip thrust pad</em></span></label>
+<label><input type="checkbox" id="c13"><span>Marshmallows + mini marshmallows <em>hip thrust pad, headphone ear cups</em></span></label>
 <label><input type="checkbox" id="c14"><span>Cake board or cardboard + foil <em>about 55 × 35 cm</em></span></label>
 <label><input type="checkbox" id="c15"><span>Toothpicks <em>hidden props, pull out before eating</em></span></label>
 <div class="h">Optional</div>
@@ -129,12 +129,12 @@ const COL={graham:'#d9a45a',peach:'#f4a05a',icing:'#fff8ee',wafer:'#ecc888',pret
 const ST=[
 {id:'gym',n:'Whole gym',pos:[0,0,0]},
 {id:'fly',cam:[1.5,4.2,6.5],n:'Chest fly',pos:[-6.5,0,-3.4],why:'<span class=p>Pec-<b class=s>maxxing</b> so he can <b class=s>mog</b> the mirror.</span> Seated, elbows on pads, squeeze the arms together.',
- pcs:[['graham','Graham cracker','back pad'],['wafer','Wafer on a sugar cube','seat'],['cane','2 candy canes','swinging arms, hooked over the top beam'],['pretzel','Pretzel rods','frame + top beam'],['gummy','Gummies','elbow pads'],['wafer','Stacked wafers','weight stack'],['lic','Licorice lace','cable']],
+ pcs:[['graham','Graham cracker','back pad'],['wafer','Wafer on a sugar cube','seat'],['cane','2 candy canes','swinging arms, hooked over the top beam'],['pretzel','Pretzel rods','frame + top beam'],['gummy','Gummies','elbow pads'],['wafer','Stacked wafers','weight stack'],['lic','Twizzlers Pull \'n\' Peel strand','cable']],
  steps:['Glue a sugar cube, a wafer seat on it, and a graham back pad behind.','Pretzel frame: 2 uprights and a top beam. Hang a candy cane from the beam by its hook on each side, straight end down to a gummy pad.','Snap the man at shoulders and elbows so the forearms point forward onto the pads. If one snaps wrong, don\'t <b class=s>crash out:</b> you have spares.']},
-{id:'press',cam:[0.6,5.6,5.4],n:'Leg press',pos:[-1.4,0,-3.6],why:'<span class="p">Hey yo, <b class=s>were you gonna skip leg day?</b> Nah man, for uncs and ladies, <b class=s>leg day was NEVER optional</b> 😼</span> Lie back at 45° and push the sled with your feet.',
- pcs:[['pretzel','2 pretzel rods','45° rails'],['graham','Graham cracker','back rest'],['graham','Half graham','foot plate'],['life','Lifesavers on a pretzel stick','plates'],['pretzel','Pretzel rods','support frame']],
- steps:['Glue the rails onto a 45° support (pretzel rods or a Rice Krispie wedge). Slowest joint, do it first.','Back rest along the low end, foot plate square to the rails at the high end.','Snap the legs at hip and knee so the feet land flat on the plate.']},
-{id:'raise',cam:[-5.8,2.4,1.6],ty:2.3,n:'Ab leg raise',pos:[3.2,0,-3.6],why:'<span class="p">Hear me out, abs are the <b class=s>main quest,</b> never the <b class=s>side quest.</b> 😋 Now where\'re my 12 packs?<img class=monkey src=monkey.png alt="Thinking monkey"></span> Forearms on rests, knees pulled up, back on a Fuzzy Peach.',
+{id:'press',cam:[0.6,5.6,5.4],n:'Leg press',pos:[-1.4,0,-3.6],why:'<span class="p">Hey yo, <b class=s>were you gonna skip leg day?</b> Nah man, for uncs and ladies, <b class=s>leg day was NEVER optional</b> 😼</span> Lie back on the low seat and push the sled up the rails.',
+ pcs:[['pretzel','2 pretzel rods','rails at about 40°'],['graham','Graham cracker','back rest, low slope'],['graham','Half graham','foot plate'],['life','10 Lifesavers on pretzel sticks','plates, 5 per side'],['pretzel','Pretzel rods','support frame']],
+ steps:['Glue the rails at about 40° onto a support (pretzel rods or a Rice Krispie wedge). Slowest joint, do it first.','Back rest on its own low slope (about 30°) facing the rails, so his body is roughly at right angles to them. Foot plate square to the rails, with a pretzel-stick peg each side for 5 Lifesavers.','Snap the legs at hip and knee so the feet land flat on the plate.']},
+{id:'raise',cam:[-3.5,3.2,4.5],ty:2.3,n:'Ab leg raise',pos:[3.2,0,-3.6],why:'<span class="p">Hear me out, abs are the <b class=s>main quest,</b> never the <b class=s>side quest.</b> 😋 Now where\'re my 12 packs?<img class=monkey src=monkey.png alt="Thinking monkey"></span> Forearms on rests, knees pulled up, back on a Fuzzy Peach.',
  pcs:[['pretzel','Pretzel rods','uprights + base'],['peach','1 Maynards Fuzzy Peach','dome back pad, lying flat'],['graham','Half graham','backing plate'],['wafer','Wafers','forearm rests'],['gummy','Gummies','hand grips'],['sugar','Wafer on sugar cubes','step']],
  steps:['Stand 2 uprights in thick glue on 2 floor runners, with a half graham glued between them as a backing plate.','Glue one Fuzzy Peach flat on the graham, rounded side out, at the height of his back. Add a wafer rest each side at elbow height.','Glue the man on: back to pad, forearms on rests, knees bent up 90°.']},
 {id:'tree',cam:[-2.4,3.2,5],n:'Plate rack',pos:[-5.2,0,-0.7],why:'Flat stacks on short posts, <span class="p pi">so nothing tips over, and a plate on your toe is NOT your <b class=s>canon event.</b></span> Where the plates live between sets.',
@@ -153,10 +153,10 @@ const ST=[
  pcs:[['pretzel','Short pretzel stick','dumbbell handle'],['life','2 Lifesavers per end','dumbbell weights'],['kitkat','Kit Kat','dumbbell rack'],['ginger','Gingerbread man','one elbow snapped and bent up']],
  steps:['Snap a pretzel stick into 3 cm pieces and thread 2 Lifesavers on each end.','Snap one arm at the elbow and glue the forearm pointing up.','Glue a dumbbell into each hand and line spares up on the Kit Kat rack. Instant <b class=s>aura.</b>']},
 {id:'tread',cam:[-3.6,4.2,3],ty:1.8,ry:Math.PI,n:'Treadmill',pos:[6.9,0,-3.8],why:'<span class="p">30 min incline, <b class=s>no cookies no gingerbread,</b> <b class=s>ascend ascend ascend.</b></span> Walking uphill after lifting. Cardio is part of the plan.',
- pcs:[['wafer','Wafer','deck'],['kitkat','Black licorice strip or fondant','belt'],['sugar','Sugar cube','incline block under the front'],['pretzel','Pretzel rods','uprights + handrails'],['kitkat','Chocolate square','console'],['ginger','Gingerbread man','legs snapped mid-stride']],
+ pcs:[['wafer','Wafer','deck'],['kitkat','Black licorice strip or fondant','belt'],['sugar','Sugar cube','incline block under the front'],['pretzel','Pretzel rods','uprights + handrails'],['kitkat','Chocolate square','console'],['ginger','Gingerbread man','legs snapped mid-stride'],['marsh','Mini marshmallows + Pull \'n\' Peel strand','headphones']],
  steps:['Glue the belt onto a wafer. Prop the front end on a sugar cube for the incline.','Glue 2 pretzel uprights at the front, handrails running back, and a chocolate square console on top.','Snap the legs at the hips into a stride and glue his feet to the belt.']},
 {id:'bike',cam:[-3.2,3.6,-1.6],ty:1.6,ry:Math.PI,n:'Bike',pos:[6.4,0,-0.7],why:'<span class="p">Lift first, then pedal. We\'re getting <b class=s>shredded like coconut flakes.</b></span> Stationary bike: seated, pedalling, hands on the bars.',
- pcs:[['pretzel','Pretzel rods','frame + floor feet'],['kitkat','Oreo or chocolate coin','flywheel'],['gummy','Pink gummy','seat'],['gummy','Red gummies','handlebar grips'],['pretzel','Pretzel sticks','pedal cranks'],['ginger','Gingerbread man','hips and knees snapped to sit']],
+ pcs:[['pretzel','Pretzel rods','frame + floor feet'],['kitkat','Oreo or chocolate coin','flywheel'],['gummy','Pink gummy','seat'],['gummy','Red gummies','handlebar grips'],['pretzel','Pretzel sticks','pedal cranks'],['ginger','Gingerbread man','hips and knees snapped to sit'],['marsh','Mini marshmallows + Pull \'n\' Peel strand','headphones']],
  steps:['Glue 2 pretzel feet flat on the floor, then the seat post leaning back and the handlebar post leaning forward.','Glue the Oreo flywheel between them, a gummy seat on top and gummy grips on the bar.','Snap hips and knees so he sits on the seat with his feet on the pretzel cranks.']}
 ];
 
@@ -227,7 +227,16 @@ function man(o){
   const ring=new THREE.Mesh(new THREE.TorusGeometry(.49,.025,6,40),mat.icing);ring.position.set(0,1.1,T/2+.01);g.add(ring);
   g.add(dot(.065,[-.17,1.17,T/2+.02]),dot(.065,[.17,1.17,T/2+.02]),dot(.07,[0,.25,T/2+.02]),dot(.07,[0,-.12,T/2+.02]));
   const arc=new THREE.Mesh(new THREE.TorusGeometry(.16,.025,6,16,Math.PI),mat.icing);
-  if(o.mood==='dead'){g.children.filter(c=>c.position.y>1.1&&c.geometry&&c.geometry.type==='SphereGeometry').forEach(c=>c.visible=false);for(const x of[-.17,.17])for(const a of[.75,-.75])g.add(box(.2,.035,.02,mat.icing,[x,1.17,T/2+.02],[0,0,a]));arc.position.set(0,.88,T/2+.01);}
+  const FZ=T/2+.02,seg=(x1,y1,x2,y2,w=.035,m=mat.icing)=>box(Math.hypot(x2-x1,y2-y1),w,.02,m,[(x1+x2)/2,(y1+y2)/2,FZ],[0,0,Math.atan2(y2-y1,x2-x1)]);
+  if(o.face==='teeth'){arc.visible=false;g.add(seg(-.26,1.33,-.09,1.26),seg(.26,1.33,.09,1.26),box(.36,.15,.02,mat.icing,[0,.9,FZ]));const dk=M('#6b3f22');for(const x of[-.09,0,.09])g.add(box(.016,.15,.01,dk,[x,.9,FZ+.012]));g.add(box(.36,.016,.01,dk,[0,.9,FZ+.012]));}
+  else if(o.face){g.children.filter(c=>c.position.y>1.1&&c.geometry&&c.geometry.type==='SphereGeometry').forEach(c=>c.visible=false);arc.visible=false;
+   g.add(seg(-.27,1.25,-.11,1.17),seg(-.27,1.09,-.11,1.17),seg(.27,1.25,.11,1.17),seg(.27,1.09,.11,1.17));
+   if(o.face==='o'){const r=new THREE.Mesh(new THREE.TorusGeometry(.075,.03,6,18),mat.icing);r.position.set(0,.91,FZ);g.add(r);}
+   if(o.face==='c'){const r=new THREE.Mesh(new THREE.TorusGeometry(.085,.03,6,18,Math.PI*1.5),mat.icing);r.rotation.z=Math.PI/4;r.position.set(0,.91,FZ);g.add(r);}
+   if(o.face==='w')g.add(seg(-.17,.97,-.085,.87),seg(-.085,.87,0,.95),seg(0,.95,.085,.87),seg(.085,.87,.17,.97));}
+  if(o.phones){const band=sh(new THREE.Mesh(new THREE.TorusGeometry(.62,.045,8,30,Math.PI),mat.lic));band.position.set(0,1.1,0);g.add(band);
+   for(const x of[-.63,.63]){const cup=sh(new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.17,16),mat.marsh));cup.rotation.z=Math.PI/2;cup.position.set(x,1.08,0);g.add(cup);}}
+  if(o.face){}else if(o.mood==='dead'){g.children.filter(c=>c.position.y>1.1&&c.geometry&&c.geometry.type==='SphereGeometry').forEach(c=>c.visible=false);for(const x of[-.17,.17])for(const a of[.75,-.75])g.add(box(.2,.035,.02,mat.icing,[x,1.17,T/2+.02],[0,0,a]));arc.position.set(0,.88,T/2+.01);}
   else if(o.mood==='happy'){arc.rotation.z=Math.PI;arc.position.set(0,1.02,T/2+.01);}
   else{arc.position.set(0,.88,T/2+.01);g.add(box(.18,.035,.02,mat.icing,[-.17,1.3,T/2+.02],[0,0,-.45]),box(.18,.035,.02,mat.icing,[.17,1.3,T/2+.02],[0,0,.45]));}
   g.add(arc);
@@ -278,20 +287,25 @@ fly(st){
   for(let i=0;i<8;i++)st.add(box(.42,.15,.4,i%2?mat.wafer:mat.graham,[2.02,.09+i*.17,-.3]));st.add(box(.08,.08,.5,mat.gummy,[2.02,.7,-.1]));
   st.add(sh(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new V(1.05,3.4,-.45),new V(1.6,3.25,-.35),new V(2.02,2.9,-.3),new V(2.02,1.45,-.3)]),24,.035,6),mat.lic)));},
 press(st){
-  const c=Math.SQRT1_2,O=new V(-1.6,.7,0),d=new V(c,c,0),n=new V(-c,c,0),Z=new V(0,0,1);
-  const at=(s,t,z=0)=>O.clone().addScaledVector(d,s).addScaledVector(n,t).addScaledVector(Z,z);
-  const q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(d,n,Z));
-  for(const z of[-.45,.45]){const a=at(-.2,-.05,z),b=at(4.3,-.05,z);st.add(pret(a.toArray(),b.toArray()));
-    const top=at(4.3,-.05,z);st.add(pret(top.toArray(),[top.x,0,z]),pret([O.x-.3,.06,z],[top.x+.2,.06,z]),pret(at(-.2,-.05,z).toArray(),[O.x-.14,0,z]));}
-  const back=box(2.2,.1,1.15,mat.graham,at(1.05,.05).toArray());back.quaternion.copy(q);st.add(back);
-  const m=man({pos:at(1.15,.3).toArray(),basis:[[0,0,-1],[-c,-c,0],[-c,c,0]],la:[[0,0,-.3],[0,0,0]],ra:[[0,0,.3],[0,0,0]],ll:[[-1.25,0,-.1],[.75,0,0]],rl:[[-1.25,0,.1],[.75,0,0]]});
-  st.add(m);
-  const F=tip(st,m,'ll').add(tip(st,m,'rl')).multiplyScalar(.5),s=F.clone().sub(O).dot(d)+.3,t=F.clone().sub(O).dot(n);
-  const plat=box(.12,1.4,1.25,mat.graham,at(s,t).toArray());plat.quaternion.copy(q);st.add(plat);
-  const pc=at(s,t-.3);st.add(stick([pc.x,pc.y,.6],[pc.x,pc.y,1.4]));lifeStack(st,[pc.x,pc.y,0],'z',.78,3);
-  for(const z of[-.62,.62])st.add(box(.18,.18,.12,mat.gummy,at(1.5,.18,z).toArray()));},
+  const ra=38*PI/180,rb=30*PI/180,Z=new V(0,0,1);
+  const r=new V(-Math.cos(ra),Math.sin(ra),0),nr=new V(-Math.sin(ra),-Math.cos(ra),0),u=new V(Math.cos(rb),Math.sin(rb),0),nu=new V(-Math.sin(rb),Math.cos(rb),0);
+  const qb=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(u,nu,Z)),qr=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(r,nr,Z));
+  const H=new V(.5,.75,0),P=(v,a,b,c=0)=>v.clone().addScaledVector(a[0],a[1]).addScaledVector(b[0],b[1]).add(new V(0,0,c));
+  const back=box(2.3,.1,1.15,mat.graham,P(H,[u,.95],[nu,0]).toArray());back.quaternion.copy(qb);st.add(back);
+  const top=P(H,[u,2.0],[nu,-.06]);
+  for(const z of[-.45,.45])st.add(pret([top.x,top.y,z],[top.x+.15,0,z]),pret([H.x,H.y-.05,z],[H.x,0,z]));
+  st.add(pret([H.x,.06,-.45],[top.x+.15,.06,-.45]),pret([H.x,.06,.45],[top.x+.15,.06,.45]));
+  const C=P(H,[u,.55],[nu,.24]);
+  const m=man({pos:C.toArray(),basis:[[0,0,1],u.toArray(),nu.toArray()],la:[[0,0,-.22],[0,0,0]],ra:[[0,0,.22],[0,0,0]],ll:[[-1.5,0,-.06],[.4,0,0]],rl:[[-1.5,0,.06],[.4,0,0]]});st.add(m);
+  const F=tip(st,m,'ll').add(tip(st,m,'rl')).multiplyScalar(.5);F.z=0;
+  const pc=F.clone().addScaledVector(r,.3);const plat=box(.12,1.3,1.5,mat.graham,pc.toArray());plat.quaternion.copy(qr);st.add(plat);
+  const S=pc.clone().addScaledVector(r,.22),t0=(.08-S.y)/r.y,t1=1.7;
+  for(const z of[-.72,.72]){const A=S.clone().addScaledVector(r,t0),Bt=S.clone().addScaledVector(r,t1);st.add(pret([A.x,A.y,z],[Bt.x,Bt.y,z]),pret([Bt.x,Bt.y,z],[Bt.x,0,z]),pret([A.x,.06,z],[H.x,.06,z>0?.45:-.45]));}
+  st.add(pret([S.x,S.y,-.72],[S.x,S.y,.72]));
+  for(const k of[-1,1]){st.add(stick([S.x,S.y,k*.72],[S.x,S.y,k*1.95]));lifeStack(st,[S.x,S.y,0],'z',k*.92,5,.2);}
+  for(const z of[-.66,.66])st.add(box(.2,.2,.14,mat.gummy,P(H,[u,.25],[nu,.25],z).toArray()));},
 raise(st){
-  st.add(man({pos:[0,2.6,0],la:[[0,0,-.12],[-PI/2,0,0]],ra:[[0,0,.12],[-PI/2,0,0]],ll:[[-PI/2,0,-.1],[PI/2,0,0]],rl:[[-PI/2,0,.1],[PI/2,0,0]]}));
+  st.add(man({face:'w',pos:[0,2.6,0],la:[[0,0,-.12],[-PI/2,0,0]],ra:[[0,0,.12],[-PI/2,0,0]],ll:[[-PI/2,0,-.1],[PI/2,0,0]],rl:[[-PI/2,0,.1],[PI/2,0,0]]}));
   st.add(box(1.3,1.6,.1,mat.graham,[0,2.55,-.6]));
   const sugarT=tex(128,64,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle=`rgba(255,255,255,${.5+Math.random()*.5})`;g.fillStyle=Math.random()<.5?'#ffffff':'#e8d8c8';g.fillRect(Math.random()*w,Math.random()*h,1.5,1.5);}});
   const pk=sh(new THREE.Mesh(new THREE.SphereGeometry(1,32,20),M('#f7a64e',{roughness:1,map:sugarT})));pk.scale.set(.62,.56,.2);pk.position.set(0,2.55,-.36);st.add(pk);
@@ -307,7 +321,7 @@ crush(st){
 thrust(st){
   for(let i=0;i<4;i++)st.add(box(1.4,.16,1.5,mat.wafer,[-1.6,.09+i*.17,0]));
   st.add(box(.4,.4,.4,mat.sugar,[-.35,.2,0]));
-  st.add(man({pos:[-.85,.86,0],basis:LYING,la:[[0,0,-.32],[0,0,0]],ra:[[0,0,.32],[0,0,0]],ll:[[0,0,-.12],[PI/2,0,0]],rl:[[0,0,.12],[PI/2,0,0]]}));
+  st.add(man({face:'teeth',pos:[-.85,.86,0],basis:LYING,la:[[0,0,-.32],[0,0,0]],ra:[[0,0,.32],[0,0,0]],ll:[[0,0,-.12],[PI/2,0,0]],rl:[[0,0,.12],[PI/2,0,0]]}));
   const y=1.27;st.add(stick([-.35,y,-1.45],[-.35,y,1.45]));
   const mp=sh(new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.8,16),mat.marsh));mp.rotation.x=PI/2;mp.position.set(-.35,y,0);st.add(mp);
   lifeStack(st,[-.35,y,0],'z',.98,3,.2);lifeStack(st,[-.35,y,0],'z',-.98,3,.2);},
@@ -332,7 +346,7 @@ tread(st){
   const fx=1.45*Math.cos(th),fy=.42+1.45*Math.sin(th),zr=W/2;
   for(const z of[-zr,zr]){st.add(pret([fx,fy,z],[fx-.15,2.7,z]),pret([fx-.12,2.25,z],[-.6,2.25,z]));}
   const con=box(.14,.62,W+.1,mat.kitkat,[fx-.1,2.85,0]);con.rotation.z=.35;st.add(con);
-  const m=man({pos:[-.25,2.2,0],rot:[0,PI/2,0],la:[[.5,0,-.12],[-.4,0,0]],ra:[[-.5,0,.12],[-.5,0,0]],ll:[[-.5,0,-.05],[.3,0,0]],rl:[[.4,0,.05],[.05,0,0]]});st.add(m);
+  const m=man({face:'o',phones:1,pos:[-.25,2.2,0],rot:[0,PI/2,0],la:[[.5,0,-.12],[-.4,0,0]],ra:[[-.5,0,.12],[-.5,0,0]],ll:[[-.5,0,-.05],[.3,0,0]],rl:[[.4,0,.05],[.05,0,0]]});st.add(m);
   const beltY=x=>.42+Math.tan(th)*x+.115/Math.cos(th),gap=k=>{const t=tip(st,m,k);return (t.y-.24)-beltY(t.x);};
   const kn=m.userData.tips.ll.parent;let lo=0,hi=1.8;for(let i=0;i<22;i++){kn.rotation.x=(lo+hi)/2;if(gap('ll')<gap('rl'))lo=kn.rotation.x;else hi=kn.rotation.x;}
   m.position.y-=Math.min(gap('ll'),gap('rl'));},
@@ -342,7 +356,7 @@ bike(st){
   const fw=sh(new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.16,32),mat.kitkat));fw.rotation.x=PI/2;fw.position.set(.2,.7,0);st.add(fw);
   const ring=new THREE.Mesh(new THREE.TorusGeometry(.4,.025,6,40),mat.icing);ring.position.set(.2,.7,.09);st.add(ring);
   const seat=sh(new THREE.Mesh(new THREE.ConeGeometry(.32,.25,3),M('#ff8fb0',{roughness:.3,transparent:true,opacity:.92})));seat.rotation.set(0,0,PI);seat.scale.set(1.3,1,.9);seat.position.set(-.52,1.58,0);st.add(seat);
-  const m=man({pos:[-.55,2.25,0],rot:[.3,PI/2,0],order:'YXZ',la:[[-1.15,0,-.12],[0,0,0]],ra:[[-1.15,0,.12],[0,0,0]],ll:[[-1.05,0,-.06],[1.35,0,0]],rl:[[-1.2,0,.06],[1.6,0,0]]});st.add(m);
+  const m=man({face:'c',phones:1,pos:[-.55,2.25,0],rot:[.3,PI/2,0],order:'YXZ',la:[[-1.15,0,-.12],[0,0,0]],ra:[[-1.15,0,.12],[0,0,0]],ll:[[-1.05,0,-.06],[1.35,0,0]],rl:[[-1.2,0,.06],[1.6,0,0]]});st.add(m);
   const hl=tip(st,m,'la'),hr=tip(st,m,'ra'),fl=tip(st,m,'ll'),fr=tip(st,m,'rl');
   st.add(pret([.85,1.95,0],[hl.x,hl.y,0]),pret([hl.x,hl.y,hl.z-.25],[hr.x,hr.y,hr.z+.25]));
   for(const h of[hl,hr])st.add(box(.18,.18,.22,mat.gummy,[h.x,h.y,h.z+(h.z>0?.28:-.28)]));
