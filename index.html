@@ -230,7 +230,10 @@ function man(o){
   const FZ=T/2+.02,seg=(x1,y1,x2,y2,w=.035,m=mat.icing)=>box(Math.hypot(x2-x1,y2-y1),w,.02,m,[(x1+x2)/2,(y1+y2)/2,FZ],[0,0,Math.atan2(y2-y1,x2-x1)]);
   if(o.face==='teeth'){arc.visible=false;g.add(seg(-.26,1.33,-.09,1.26),seg(.26,1.33,.09,1.26),box(.36,.15,.02,mat.icing,[0,.9,FZ]));const dk=M('#6b3f22');for(const x of[-.09,0,.09])g.add(box(.016,.15,.01,dk,[x,.9,FZ+.012]));g.add(box(.36,.016,.01,dk,[0,.9,FZ+.012]));}
   else if(o.face&&o.face!=='smirk'){g.children.filter(c=>c.position.y>1.1&&c.geometry&&c.geometry.type==='SphereGeometry').forEach(c=>c.visible=false);arc.visible=false;
-   g.add(seg(-.27,1.25,-.11,1.17),seg(-.27,1.09,-.11,1.17),seg(.27,1.25,.11,1.17),seg(.27,1.09,.11,1.17));
+   if(o.face==='T'){for(const x of[-.17,.17]){g.add(seg(x-.1,1.24,x+.1,1.24,.035));const tr=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.34,8),M('#bfe6ff',{roughness:.2,transparent:true,opacity:.9}));tr.position.set(x,1.06,FZ);g.add(tr);}
+    const sm=new THREE.Mesh(new THREE.TorusGeometry(.07,.025,6,16,Math.PI),mat.icing);sm.rotation.z=Math.PI;sm.position.set(0,.88,FZ);g.add(sm);}
+   else g.add(seg(-.27,1.25,-.11,1.17),seg(-.27,1.09,-.11,1.17),seg(.27,1.25,.11,1.17),seg(.27,1.09,.11,1.17));
+   if(o.face==='_')g.add(seg(-.13,.9,.13,.9));
    if(o.face==='o'){const r=new THREE.Mesh(new THREE.TorusGeometry(.075,.03,6,18),mat.icing);r.position.set(0,.91,FZ);g.add(r);}
    if(o.face==='c'){const r=new THREE.Mesh(new THREE.TorusGeometry(.085,.03,6,18,Math.PI*1.5),mat.icing);r.rotation.z=Math.PI/4;r.position.set(0,.91,FZ);g.add(r);}
    if(o.face==='n'){const r=new THREE.Mesh(new THREE.TorusGeometry(.1,.03,6,18,Math.PI),mat.icing);r.position.set(0,.86,FZ);g.add(r);}
@@ -323,12 +326,12 @@ tree(st){
   st.add(box(2.1,.1,1.05,mat.graham,[0,.05,0]));
   [[-.65,6],[0,4],[.65,5]].forEach(([x,n],k)=>{st.add(stick([x,.1,0],[x,1.5,0]),dot(.1,[x,.12,0],.5));for(let i=0;i<n;i++)st.add(life([x,.21+i*.21,0],'y',lifeCols[(i+k*2)%lifeCols.length]));});},
 crush(st){
-  const m=man({tongue:1,pos:[0,.19,0],basis:[[1,0,0],[0,0,-1],[0,1,0]],mood:'dead',la:[[0,0,-1.75],[0,0,0]],ra:[[0,0,1.75],[0,0,0]],ll:[[0,0,-.45],[0,0,0]],rl:[[0,0,.45],[0,0,0]]});st.add(m);
+  const m=man({face:'T',pos:[0,.19,0],basis:[[1,0,0],[0,0,-1],[0,1,0]],la:[[0,0,-1.75],[0,0,0]],ra:[[0,0,1.75],[0,0,0]],ll:[[0,0,-.45],[0,0,0]],rl:[[0,0,.45],[0,0,0]]});st.add(m);
   st.add(stick([-1.2,.42,-.05],[1.2,.42,-.05]));for(const k of[-1,1])for(let i=0;i<3;i++)st.add(life([k*(.72+i*.2),.42,-.05],'x'));},
 thrust(st){
   for(let i=0;i<4;i++)st.add(box(1.4,.16,1.5,mat.wafer,[-1.6,.09+i*.17,0]));
   st.add(box(.4,.4,.4,mat.sugar,[-.35,.2,0]));
-  st.add(man({face:'n',pos:[-.85,.86,0],basis:LYING,la:[[0,0,-.32],[0,0,0]],ra:[[0,0,.32],[0,0,0]],ll:[[0,0,-.12],[PI/2,0,0]],rl:[[0,0,.12],[PI/2,0,0]]}));
+  st.add(man({face:'_',pos:[-.85,.86,0],basis:LYING,la:[[0,0,-.32],[0,0,0]],ra:[[0,0,.32],[0,0,0]],ll:[[0,0,-.12],[PI/2,0,0]],rl:[[0,0,.12],[PI/2,0,0]]}));
   const y=1.27;st.add(stick([-.35,y,-1.45],[-.35,y,1.45]));
   const mp=sh(new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.8,16),mat.marsh));mp.rotation.x=PI/2;mp.position.set(-.35,y,0);st.add(mp);
   lifeStack(st,[-.35,y,0],'z',.98,3,.2);lifeStack(st,[-.35,y,0],'z',-.98,3,.2);},
