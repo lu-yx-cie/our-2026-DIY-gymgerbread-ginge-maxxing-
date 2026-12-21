@@ -16,6 +16,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.03em;margin:
 .wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:0 16px 40px}
 b.s{color:#ffc4da;font-weight:700}
 .p{color:var(--accent);font-weight:500}
+.why .p{display:block;margin-bottom:2px}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 #snow i{position:absolute;top:-20px;color:#fff;font-style:normal;opacity:.75;animation:fall linear infinite;text-shadow:0 0 6px #ffd6e6}
 @keyframes fall{to{transform:translate(var(--dx),105vh) rotate(360deg)}}
@@ -123,28 +124,28 @@ summary::after{content:"+";color:var(--accent)}details[open] summary::after{cont
 const COL={graham:'#d9a45a',peach:'#f4a05a',icing:'#fff8ee',wafer:'#ecc888',pretzel:'#7a4317',life:'#f3f3ee',gummy:'#e2384a',lic:'#a3122a',sugar:'#fafafa',kitkat:'#5a321b',marsh:'#fffdf8',cane:'#e23b3b',ginger:'#b8743a'};
 const ST=[
 {id:'gym',n:'Whole gym',pos:[0,0,0]},
-{id:'fly',cam:[1.5,4.2,6.5],n:'Chest fly',pos:[-6.5,0,-3.4],why:'<span class=p>Seated, elbows on pads, squeeze the arms together. Pec-<b class=s>maxxing</b> so he can <b class=s>mog</b> the mirror.</span>',
+{id:'fly',cam:[1.5,4.2,6.5],n:'Chest fly',pos:[-6.5,0,-3.4],why:'<span class=p>Pec-<b class=s>maxxing</b> so he can <b class=s>mog</b> the mirror.</span> Seated, elbows on pads, squeeze the arms together.',
  pcs:[['graham','Graham cracker','back pad'],['wafer','Wafer on a sugar cube','seat'],['cane','2 candy canes','swinging arms, hooked over the top beam'],['pretzel','Pretzel rods','frame + top beam'],['gummy','Gummies','elbow pads'],['wafer','Stacked wafers','weight stack'],['lic','Licorice lace','cable']],
  steps:['Glue a sugar cube, a wafer seat on it, and a graham back pad behind.','Pretzel frame: 2 uprights and a top beam. Hang a candy cane from the beam by its hook on each side, straight end down to a gummy pad.','Snap the man at shoulders and elbows so the forearms point forward onto the pads. If one snaps wrong, don\'t <b class=s>crash out</b>: you have spares.']},
-{id:'press',cam:[0.6,5.6,5.4],n:'Leg press',pos:[-1.4,0,-3.6],why:'<span class=p>Hey, were you gonna skip leg day? No. For <b class=s>uncs and ladies</b>, leg day is NOT optional.</span> Lie back at 45° and push the sled with your feet.',
+{id:'press',cam:[0.6,5.6,5.4],n:'Leg press',pos:[-1.4,0,-3.6],why:'<span class=p><b class=s>Hey, were you gonna skip leg day?</b> No. For <b class=s>uncs and ladies</b><b class=s>, leg day is NOT optional.</b></span> Lie back at 45° and push the sled with your feet.',
  pcs:[['pretzel','2 pretzel rods','45° rails'],['graham','Graham cracker','back rest'],['graham','Half graham','foot plate'],['life','Lifesavers on a pretzel stick','plates'],['pretzel','Pretzel rods','support frame']],
  steps:['Glue the rails onto a 45° support (pretzel rods or a Rice Krispie wedge). Slowest joint, do it first.','Back rest along the low end, foot plate square to the rails at the high end.','Snap the legs at hip and knee so the feet land flat on the plate.']},
-{id:'raise',cam:[-5.8,2.4,1.6],ty:2.3,n:'Ab leg raise',pos:[3.2,0,-3.6],why:"<span class=p>Abs are the <b class=s>main quest</b>, never the <b class=s>side quest</b>.</span> Forearms on rests, knees pulled up, back on a Fuzzy Peach.",
+{id:'raise',cam:[-5.8,2.4,1.6],ty:2.3,n:'Ab leg raise',pos:[3.2,0,-3.6],why:'<span class=p>Abs are the <b class=s>main quest</b>, never the <b class=s>side quest.</b> 😋 where\'s my 12 pack?</span> Forearms on rests, knees pulled up, back on a Fuzzy Peach.',
  pcs:[['pretzel','Pretzel rods','uprights + base'],['peach','1 Maynards Fuzzy Peach','dome back pad, lying flat'],['graham','Half graham','backing plate'],['wafer','Wafers','forearm rests'],['gummy','Gummies','hand grips'],['sugar','Wafer on sugar cubes','step']],
  steps:['Stand 2 uprights in thick glue on 2 floor runners, with a half graham glued between them as a backing plate.','Glue one Fuzzy Peach flat on the graham, rounded side out, at the height of his back. Add a wafer rest each side at elbow height.','Glue the man on: back to pad, forearms on rests, knees bent up 90°.']},
-{id:'tree',cam:[-2.4,3.2,5],n:'Plate rack',pos:[6.9,0,-3.8],why:'Where the plates live between sets. <span class=p>Flat stacks on short posts, so nothing tips over and a plate on your toe is NOT your <b class=s>canon event</b>.</span>',
+{id:'tree',cam:[-2.4,3.2,5],n:'Plate rack',pos:[6.9,0,-3.8],why:'<span class=p><b class=s>A plate on your toe is NOT your canon event.</b></span> Where the plates live between sets. Flat stacks on short posts, so nothing tips over.',
  pcs:[['graham','Half graham cracker','base, lying flat'],['pretzel','3 short pretzel sticks','posts, standing up'],['life','Lifesavers','plates, stacked flat']],
  steps:['Glue a half graham flat on the floor.','Stand 3 pretzel-stick pieces (about 3 cm) upright on it in blobs of glue. Let them set.','Drop Lifesavers down over the posts. Gravity holds them, no glue needed.']},
-{id:'thrust',cam:[2,3.4,6.5],n:'Hip thrust',pos:[-5.4,0,2],why:'<span class=p>Damn if you can do 4 plates, every rep is <b class=s>aura farming</b>. Don\'t skip Bulgarian though, because we need tomorrow\'s walk to be <b class=s>RDL = Really Dramatic Limp</b>.</span>',
+{id:'thrust',cam:[2,3.4,6.5],n:'Hip thrust',pos:[-5.4,0,2],why:'<span class=p>Damn if you can do 4 plates, every rep is <b class=s>aura farming.</b> Don\'t skip the Bulgarian though, because we need tomorrow\'s walk to be <b class=s>RDL = Really Dramatic Limp.</b> 👵🫣</span> Upper back on the bench, bar on the hips, drive up.',
  pcs:[['wafer','4 stacked wafers','bench'],['pretzel','Pretzel stick','bar'],['life','Lifesavers','plates'],['marsh','Marshmallow','hip pad'],['ginger','Gingerbread man','knees snapped to 90°']],
  steps:['Glue the wafer stack.','Lay the man with shoulders on the bench edge. Hide a sugar cube under his hips to hold the bridge.','Rest the bar on his hips: Lifesavers on the ends, marshmallow in the middle.']},
-{id:'bench',cam:[3.4,5,4.2],n:'Bench press',pos:[-0.3,0,2],why:'Lying flat, pressing the bar up. Chest and triceps. <span class=p>The spotter is his <b class=s>twin</b>. Look how happy he is.</span>',
+{id:'bench',cam:[3.4,5,4.2],n:'Bench press',pos:[-0.3,0,2],why:'<span class=p>The spotter is his <b class=s>twin.</b> Look how jolly dawg is.</span> Lying flat, pressing the bar up. Chest and triceps.',
  pcs:[['wafer','Wafer on sugar-cube legs','bench'],['pretzel','Pretzel stick','bar'],['life','Lifesavers','plates'],['gummy','Pretzel rods + gummy hooks','rack'],['ginger','Second man','spotter']],
  steps:['Two sugar cubes per leg, wafer on top.','Snap the lifter\'s arms at the shoulder so they point straight up; glue the bar to his hands.','Stand the spotter at the head end with a toothpick in his back. <span class=p>Pipe a smile: pure <b class=s>everything hallelujah</b> energy.</span>']},
-{id:'crush',cam:[0.4,5.8,3.4],n:'Crushed',pos:[2.1,0,2.5],why:'Failed rep, no spotter. He was <b class=s>LARPing</b> as a powerlifter and now he\'s <b class=s>cooked</b>. <span class=p><b class=s>The saxophones were getting louder.</b></span>',
+{id:'crush',cam:[0.4,5.8,3.4],n:'Crushed',pos:[2.1,0,2.5],why:'<span class=p>Are you <b class=s>egolifting</b>?</span> <span class=p>Failed rep, no spotter. He was <b class=s>LARPing</b> as a powerlifter and now he\'s <b class=s>cooked.</b> <b class=s>His saxophone was getting louder fs man.</b></span>',
  pcs:[['ginger','Gingerbread man','whole, lying flat'],['icing','Icing','XX eyes and a frown'],['pretzel','Pretzel stick','bar'],['life','Lifesavers','3 per side']],
  steps:['Pipe XX eyes and a frown with icing. Lay him face up on the floor, arms and legs spread.','Thread 3 Lifesavers on each end of a pretzel stick.','Rest the bar across his chest with a dot of icing so it stays.']},
-{id:'curl',cam:[1.5,3.2,7.6],ty:2.3,n:'Bicep curl',pos:[4.4,0,2],why:'Standing, elbow bent, dumbbell up to the shoulder. Biceps. <span class=p><b class=s>Sleeper build</b>: looks like a <b class=s>cookie</b>, curls like a <b class=s>beast</b>.</span> Do <b class=s>6-7</b> reps, hand gesture included.',
+{id:'curl',cam:[1.5,3.2,7.6],ty:2.3,n:'Bicep curl',pos:[4.4,0,2],why:'<span class=p><b class=s>Sleeper build</b>: looks like a <b class=s>cookie</b>, curls like a <b class=s>beast.</b> That\'s the goal ladies 💅😌.</span> Do <b class=s>6-7</b> reps, hand gesture included. Standing, elbow bent, dumbbell up to the shoulder. Biceps.',
  pcs:[['pretzel','Short pretzel stick','dumbbell handle'],['life','2 Lifesavers per end','dumbbell weights'],['kitkat','Kit Kat','dumbbell rack'],['ginger','Gingerbread man','one elbow snapped and bent up']],
  steps:['Snap a pretzel stick into 3 cm pieces and thread 2 Lifesavers on each end.','Snap one arm at the elbow and glue the forearm pointing up.','Glue a dumbbell into each hand and line spares up on the Kit Kat rack. Instant <b class=s>aura</b>.']}
 ];
