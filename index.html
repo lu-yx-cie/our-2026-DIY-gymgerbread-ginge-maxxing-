@@ -147,7 +147,7 @@ const ST=[
  pcs:[['wafer','Wafer on sugar-cube legs','bench'],['pretzel','Pretzel stick','bar'],['life','Lifesavers','plates'],['gummy','Pretzel rods + gummy hooks','rack'],['ginger','Second man','spotter']],
  steps:['Two sugar cubes per leg, wafer on top.','Snap the lifter\'s arms at the shoulder so they point straight up; glue the bar to his hands.','Stand the spotter at the head end with a toothpick in his back. <span class=p>Pipe a smile: pure <b class=s>everything hallelujah</b> energy.</span>']},
 {id:'crush',cam:[0.4,5.8,3.4],n:'Crushed',pos:[2.1,0,2.5],why:'<span class="p">Now queen, are you <b class=s>egolifting?</b></span><span class="p">Failed rep, no spotter. He was <b class=s>LARPing</b> as a powerlifter and now he\'s <b class=s>cooked.</b> His saxophone was getting louder fs.</span>',
- pcs:[['ginger','Gingerbread man','whole, lying flat'],['icing','Icing','XX eyes and a frown'],['pretzel','Pretzel stick','bar'],['life','Lifesavers','3 per side']],
+ pcs:[['ginger','Gingerbread man','whole, lying flat'],['icing','Icing','XX eyes and a frown'],['pretzel','Pretzel stick','bar'],['life','Lifesavers','3 per side'],['wafer','Wafer + yellow icing','tiny wet floor sign']],
  steps:['Pipe XX eyes and a frown with icing. Lay him face up on the floor, arms and legs spread.','Thread 3 Lifesavers on each end of a pretzel stick.','Rest the bar across his chest with a dot of icing so it stays.']},
 {id:'curl',cam:[1.5,3.2,7.6],ty:2.3,n:'Bicep curl',pos:[4.4,0,2],why:'<span class=p><b class=s>Sleeper build:</b> look like a <b class=s>cookie,</b> curl like a <b class=s>beast.</b> That\'s the goal ladies 💅😌.</span> Do <b class=s>6-7</b> reps, hand gesture included. Standing, elbow bent, dumbbell up to the shoulder. Biceps.',
  pcs:[['pretzel','Short pretzel stick','dumbbell handle'],['life','2 Lifesavers per end','dumbbell weights'],['kitkat','Kit Kat','dumbbell rack'],['ginger','Gingerbread man','one elbow snapped and bent up']],
@@ -331,7 +331,13 @@ crush(st){
   st.updateMatrixWorld(true);const tm=M('#8fd0ff',{roughness:.08,metalness:.1,transparent:true,opacity:.9});
   for(const sx of[-1,1]){const pts=[[.17*sx,1.02,.16],[.42*sx,1.0,.18],[.63*sx,.98,.08],[.72*sx,.96,-.1],[.82*sx,.95,-.17]].map(p=>st.worldToLocal(m.localToWorld(new V(...p))));
    st.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),28,.032,8),tm));
-   const e=pts[pts.length-1],pd=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.02,28),tm);pd.scale.set(1.4,1,1);pd.position.set(e.x+sx*.15,.02,e.z);st.add(pd);}},
+   const e=pts[pts.length-1],pd=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.02,28),tm);pd.scale.set(1.4,1,1);pd.position.set(e.x+sx*.15,.02,e.z);st.add(pd);}
+  const wt=tex(256,448,(g,w,h)=>{g.fillStyle='#f7c51e';g.fillRect(0,0,w,h);g.fillStyle='#d9a90f';g.fillRect(70,22,116,52);g.fillStyle='#1b1512';g.textAlign='center';g.font='bold 40px Impact, Arial Black, sans-serif';g.fillText('CAUTION',128,135);
+   g.strokeStyle='#e0262c';g.lineWidth=11;g.lineJoin='round';g.beginPath();g.moveTo(128,160);g.lineTo(212,300);g.lineTo(44,300);g.closePath();g.stroke();
+   g.strokeStyle='#e0262c';g.lineWidth=9;g.lineCap='round';g.beginPath();g.arc(112,205,10,0,7);g.fillStyle='#e0262c';g.fill();g.beginPath();g.moveTo(118,220);g.lineTo(136,252);g.lineTo(160,262);g.moveTo(136,252);g.lineTo(122,282);g.moveTo(118,222);g.lineTo(102,250);g.moveTo(124,230);g.lineTo(150,212);g.stroke();g.lineWidth=5;g.beginPath();g.moveTo(80,288);g.lineTo(176,288);g.stroke();
+   g.fillStyle='#1b1512';g.font='bold 44px Impact, Arial Black, sans-serif';g.fillText('WET',128,360);g.fillText('FLOOR',128,410);});
+  const wm=M('#ffffff',{map:wt,roughness:.4}),ym=M('#f7c51e',{roughness:.4}),sg=new THREE.Group();sg.position.set(.7,0,-1.75);st.add(sg);
+  for(const k of[1,-1]){const p=new THREE.Group();p.position.set(0,0,k*.28);p.rotation.x=-k*.2;sg.add(p);const pl=sh(new THREE.Mesh(new THREE.BoxGeometry(.8,1.4,.04),[ym,ym,ym,ym,k>0?wm:ym,k>0?ym:wm]));pl.position.y=.7;p.add(pl);}},
 thrust(st){
   for(let i=0;i<4;i++)st.add(box(1.4,.16,1.5,mat.wafer,[-1.6,.09+i*.17,0]));
   st.add(box(.4,.4,.4,mat.sugar,[-.35,.2,0]));
