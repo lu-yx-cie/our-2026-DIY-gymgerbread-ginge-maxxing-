@@ -137,7 +137,7 @@ const ST=[
 {id:'raise',cam:[-5.8,2.4,1.6],ty:2.3,n:'Ab leg raise',pos:[3.2,0,-3.6],why:'<span class="p">Hear me out, abs are the <b class=s>main quest,</b> never the <b class=s>side quest.</b> 😋 Now where\'re my 12 packs?<img class=monkey src=monkey.png alt="Thinking monkey"></span> Forearms on rests, knees pulled up, back on a Fuzzy Peach.',
  pcs:[['pretzel','Pretzel rods','uprights + base'],['peach','1 Maynards Fuzzy Peach','dome back pad, lying flat'],['graham','Half graham','backing plate'],['wafer','Wafers','forearm rests'],['gummy','Gummies','hand grips'],['sugar','Wafer on sugar cubes','step']],
  steps:['Stand 2 uprights in thick glue on 2 floor runners, with a half graham glued between them as a backing plate.','Glue one Fuzzy Peach flat on the graham, rounded side out, at the height of his back. Add a wafer rest each side at elbow height.','Glue the man on: back to pad, forearms on rests, knees bent up 90°.']},
-{id:'tree',cam:[-2.4,3.2,5],n:'Plate rack',pos:[6.9,0,-3.8],why:'Flat stacks on short posts, <span class="p pi">so nothing tips over, and a plate on your toe is NOT your <b class=s>canon event.</b></span> Where the plates live between sets.',
+{id:'tree',cam:[-2.4,3.2,5],n:'Plate rack',pos:[-5.2,0,-0.7],why:'Flat stacks on short posts, <span class="p pi">so nothing tips over, and a plate on your toe is NOT your <b class=s>canon event.</b></span> Where the plates live between sets.',
  pcs:[['graham','Half graham cracker','base, lying flat'],['pretzel','3 short pretzel sticks','posts, standing up'],['life','Lifesavers','plates, stacked flat']],
  steps:['Glue a half graham flat on the floor.','Stand 3 pretzel-stick pieces (about 3 cm) upright on it in blobs of glue. Let them set.','Drop Lifesavers down over the posts. Gravity holds them, no glue needed.']},
 {id:'thrust',cam:[2,3.4,6.5],n:'Hip thrust',pos:[-5.4,0,2],why:'<span class=p>Damn if you can do 4 plates, every rep is <b class=s>aura farming.</b> Don\'t skip the Bulgarian though, because we need tomorrow\'s walk to be <b class=s>RDL = Really Dramatic Limp.</b> 👵🫣</span> Upper back on the bench, bar on the hips, drive up.',
@@ -152,10 +152,10 @@ const ST=[
 {id:'curl',cam:[1.5,3.2,7.6],ty:2.3,n:'Bicep curl',pos:[4.4,0,2],why:'<span class=p><b class=s>Sleeper build:</b> look like a <b class=s>cookie,</b> curl like a <b class=s>beast.</b> That\'s the goal ladies 💅😌.</span> Do <b class=s>6-7</b> reps, hand gesture included. Standing, elbow bent, dumbbell up to the shoulder. Biceps.',
  pcs:[['pretzel','Short pretzel stick','dumbbell handle'],['life','2 Lifesavers per end','dumbbell weights'],['kitkat','Kit Kat','dumbbell rack'],['ginger','Gingerbread man','one elbow snapped and bent up']],
  steps:['Snap a pretzel stick into 3 cm pieces and thread 2 Lifesavers on each end.','Snap one arm at the elbow and glue the forearm pointing up.','Glue a dumbbell into each hand and line spares up on the Kit Kat rack. Instant <b class=s>aura.</b>']},
-{id:'tread',cam:[1.8,4.4,4.8],ty:1.8,n:'Treadmill',pos:[-5.2,0,-0.7],why:'<span class="p">30 min incline, <b class=s>no cookies no gingerbread,</b> <b class=s>ascend ascend ascend.</b></span> Walking uphill after lifting. Cardio is part of the plan.',
+{id:'tread',cam:[-3.6,4.2,3],ty:1.8,ry:Math.PI,n:'Treadmill',pos:[6.9,0,-3.8],why:'<span class="p">30 min incline, <b class=s>no cookies no gingerbread,</b> <b class=s>ascend ascend ascend.</b></span> Walking uphill after lifting. Cardio is part of the plan.',
  pcs:[['wafer','Wafer','deck'],['kitkat','Black licorice strip or fondant','belt'],['sugar','Sugar cube','incline block under the front'],['pretzel','Pretzel rods','uprights + handrails'],['kitkat','Chocolate square','console'],['ginger','Gingerbread man','legs snapped mid-stride']],
  steps:['Glue the belt onto a wafer. Prop the front end on a sugar cube for the incline.','Glue 2 pretzel uprights at the front, handrails running back, and a chocolate square console on top.','Snap the legs at the hips into a stride and glue his feet to the belt.']},
-{id:'bike',cam:[2.3,4.6,3.6],ty:1.6,n:'Bike',pos:[6.4,0,-0.7],why:'<span class="p">Lift first, then pedal. We\'re getting <b class=s>shredded like coconut flakes.</b></span> Stationary bike: seated, pedalling, hands on the bars.',
+{id:'bike',cam:[-3.2,3.6,-1.6],ty:1.6,ry:Math.PI,n:'Bike',pos:[6.4,0,-0.7],why:'<span class="p">Lift first, then pedal. We\'re getting <b class=s>shredded like coconut flakes.</b></span> Stationary bike: seated, pedalling, hands on the bars.',
  pcs:[['pretzel','Pretzel rods','frame + floor feet'],['kitkat','Oreo or chocolate coin','flywheel'],['gummy','Pink gummy','seat'],['gummy','Red gummies','handlebar grips'],['pretzel','Pretzel sticks','pedal cranks'],['ginger','Gingerbread man','hips and knees snapped to sit']],
  steps:['Glue 2 pretzel feet flat on the floor, then the seat post leaning back and the handlebar post leaning forward.','Glue the Oreo flywheel between them, a gummy seat on top and gummy grips on the bar.','Snap hips and knees so he sits on the seat with his feet on the pretzel cranks.']}
 ];
@@ -325,14 +325,17 @@ curl(st){
   for(const x of[1.5,3.1])st.add(box(.2,.9,.5,mat.kitkat,[x,.45,0]));st.add(box(1.9,.14,.6,mat.kitkat,[2.3,.97,0]));
   for(const x of[1.75,2.3,2.85])dumb({x,y:1.3,z:0});},
 tread(st){
-  const th=.2,dk=new THREE.Group();dk.position.set(0,.42,0);dk.rotation.z=th;st.add(dk);
-  dk.add(box(3.2,.12,1.1,mat.wafer,[0,0,0]),box(3.0,.05,.95,M('#151012',{roughness:.6}),[0,.085,0]));
-  for(const z of[-.42,.42])for(const x of[-1.5,1.5])st.add(box(.16,.1,.16,M('#4aa3df',{roughness:.3}),[x*Math.cos(th),.33+x*Math.sin(th)-.06,z]));
+  const th=.2,W=1.9,dk=new THREE.Group();dk.position.set(0,.42,0);dk.rotation.z=th;st.add(dk);
+  dk.add(box(3.2,.12,W,mat.wafer,[0,0,0]),box(3.0,.05,W-.2,M('#151012',{roughness:.6}),[0,.085,0]));
+  for(const z of[-W/2+.12,W/2-.12])for(const x of[-1.5,1.5])st.add(box(.16,.1,.16,M('#4aa3df',{roughness:.3}),[x*Math.cos(th),.33+x*Math.sin(th)-.06,z]));
   st.add(box(.42,.42,.42,mat.sugar,[1.3,.21,0]));
-  const fx=1.45*Math.cos(th),fy=.42+1.45*Math.sin(th);
-  for(const z of[-.55,.55]){st.add(pret([fx,fy,z],[fx-.15,2.7,z]),pret([fx-.12,2.3,z],[-.5,2.3,z]));}
-  const con=box(.14,.62,1.2,mat.kitkat,[fx-.1,2.85,0]);con.rotation.z=.35;st.add(con);
-  const m=man({pos:[-.25,2.05,0],rot:[0,PI/2,0],la:[[.55,0,-.15],[-.4,0,0]],ra:[[-.55,0,.15],[-.5,0,0]],ll:[[-.45,0,-.05],[.25,0,0]],rl:[[.5,0,.05],[.1,0,0]]});st.add(m);},
+  const fx=1.45*Math.cos(th),fy=.42+1.45*Math.sin(th),zr=W/2;
+  for(const z of[-zr,zr]){st.add(pret([fx,fy,z],[fx-.15,2.7,z]),pret([fx-.12,2.25,z],[-.6,2.25,z]));}
+  const con=box(.14,.62,W+.1,mat.kitkat,[fx-.1,2.85,0]);con.rotation.z=.35;st.add(con);
+  const m=man({pos:[-.25,2.2,0],rot:[0,PI/2,0],la:[[.5,0,-.12],[-.4,0,0]],ra:[[-.5,0,.12],[-.5,0,0]],ll:[[-.5,0,-.05],[.3,0,0]],rl:[[.4,0,.05],[.05,0,0]]});st.add(m);
+  const beltY=x=>.42+Math.tan(th)*x+.115/Math.cos(th),gap=k=>{const t=tip(st,m,k);return (t.y-.24)-beltY(t.x);};
+  const kn=m.userData.tips.ll.parent;let lo=0,hi=1.8;for(let i=0;i<22;i++){kn.rotation.x=(lo+hi)/2;if(gap('ll')<gap('rl'))lo=kn.rotation.x;else hi=kn.rotation.x;}
+  m.position.y-=Math.min(gap('ll'),gap('rl'));},
 bike(st){
   st.add(pret([-.55,.06,-.6],[-.55,.06,.6]),pret([.65,.06,-.6],[.65,.06,.6]),pret([-.55,.08,0],[.65,.08,0]));
   st.add(pret([-.3,.08,0],[-.5,1.45,0]),pret([.4,.08,0],[.85,1.95,0]));
@@ -351,7 +354,7 @@ const dustM=new THREE.MeshBasicMaterial({map:dustT,transparent:true,depthWrite:f
 [[-4,.6,2.2],[1.2,-.8,1.6],[5.5,.8,1.8],[-6.8,4,1.5],[8,-2,1.2],[-2.5,-.8,2]].forEach(([x,z,r])=>{const d=new THREE.Mesh(new THREE.PlaneGeometry(r*2,r*2),dustM);d.rotation.x=-Math.PI/2;d.position.set(x,.03,z);S.add(d);});
 for(const x of[-9,9])S.add(box(.3,.03,10.5,dustM,[x,4.3,-.75]));
 const groups=[];
-ST.forEach((s,i)=>{if(!i)return;const g=new THREE.Group();g.position.set(...s.pos);S.add(g);builds[s.id](g);groups[i]=g;});
+ST.forEach((s,i)=>{if(!i)return;const g=new THREE.Group();g.position.set(...s.pos);if(s.ry)g.rotation.y=s.ry;S.add(g);builds[s.id](g);groups[i]=g;});
 S.traverse(o=>{if(o.isMesh){o.castShadow=o.material!==dustM;o.receiveShadow=true;}});
 
 /* camera moves */
