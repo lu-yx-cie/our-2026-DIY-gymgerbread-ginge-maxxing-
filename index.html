@@ -238,7 +238,7 @@ function man(o){
   if(o.phones){const band=sh(new THREE.Mesh(new THREE.TorusGeometry(.62,.045,8,30,Math.PI),mat.lic));band.position.set(0,1.1,0);g.add(band);
    for(const x of[-.63,.63]){const cup=sh(new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.17,16),mat.marsh));cup.rotation.z=Math.PI/2;cup.position.set(x,1.08,0);g.add(cup);}}
   if(o.mouth==='o'){arc.visible=false;const r=new THREE.Mesh(new THREE.TorusGeometry(.08,.03,6,18),mat.icing);r.position.set(0,.9,FZ);g.add(r);}
-  if(o.tongue){const tg=sh(new THREE.Mesh(new THREE.SphereGeometry(.09,14,10),M('#ff7aa2',{roughness:.4})));tg.scale.set(1,1.3,.45);tg.position.set(.05,.8,FZ);g.add(tg);}
+  if(o.tongue){arc.visible=false;g.add(seg(-.15,.9,.15,.9,.035));const tg=new THREE.Mesh(new THREE.TorusGeometry(.065,.025,6,16,Math.PI),mat.icing);tg.rotation.z=Math.PI;tg.position.set(.06,.9,FZ);g.add(tg);}
   if(o.face==='smirk'){arc.visible=false;
    g.add(seg(-.27,1.33,-.08,1.35),seg(.08,1.38,.27,1.42));
    g.add(seg(-.25,1.215,-.09,1.215,.03),seg(.09,1.215,.25,1.215,.03));
