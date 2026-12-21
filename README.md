@@ -4,7 +4,7 @@
 
 An interactive 3D build guide for an edible gingerbread gym: graham-cracker walls, pretzel machines, Lifesaver weight plates, candy-cane chest fly, a fuzzy-peach ab chair, and one gingerbread man who got crushed on bench.
 
-**Open it:** https://lu-yx-cie.github.io/DIY-Gingerbread-gym-2026-meme-maxxing-/
+**Open it:** https://lu-yx-cie.github.io/our-2026-diy-gingerbread-jim-maxxing-/
 
 Drag to spin, scroll or pinch to zoom, tap a station for its candy parts and build steps.
 
