@@ -298,14 +298,14 @@ press(st){
   for(const z of[-.45,.45])st.add(pret([top.x,top.y,z],[top.x+.15,0,z]),pret([H.x,H.y-.05,z],[H.x,0,z]));
   st.add(pret([H.x,.06,-.45],[top.x+.15,.06,-.45]),pret([H.x,.06,.45],[top.x+.15,.06,.45]));
   const C=P(H,[u,.55],[nu,.24]);
-  const m=man({pos:C.toArray(),basis:[[0,0,1],u.toArray(),nu.toArray()],la:[[0,0,-.22],[0,0,0]],ra:[[0,0,.22],[0,0,0]],ll:[[-1.5,0,-.06],[.4,0,0]],rl:[[-1.5,0,.06],[.4,0,0]]});st.add(m);
+  const m=man({pos:C.toArray(),basis:[[0,0,1],u.toArray(),nu.toArray()],la:[[0,0,-.12],[0,0,0]],ra:[[0,0,.12],[0,0,0]],ll:[[-1.5,0,-.06],[.4,0,0]],rl:[[-1.5,0,.06],[.4,0,0]]});st.add(m);
   const F=tip(st,m,'ll').add(tip(st,m,'rl')).multiplyScalar(.5);F.z=0;
   const pc=F.clone().addScaledVector(r,.3);const plat=box(.12,1.3,1.5,mat.graham,pc.toArray());plat.quaternion.copy(qr);st.add(plat);
   const S=pc.clone().addScaledVector(r,.22),t0=(.08-S.y)/r.y,t1=1.7;
-  for(const z of[-.72,.72]){const A=S.clone().addScaledVector(r,t0),Bt=S.clone().addScaledVector(r,t1);st.add(pret([A.x,A.y,z],[Bt.x,Bt.y,z]),pret([Bt.x,Bt.y,z],[Bt.x,0,z]),pret([A.x,.06,z],[H.x,.06,z>0?.45:-.45]));}
-  st.add(pret([S.x,S.y,-.72],[S.x,S.y,.72]));
-  for(const k of[-1,1]){st.add(stick([S.x,S.y,k*.72],[S.x,S.y,k*1.95]));lifeStack(st,[S.x,S.y,0],'z',k*.92,5,.2);}
-  for(const z of[-.66,.66])st.add(box(.2,.2,.14,mat.gummy,P(H,[u,.25],[nu,.25],z).toArray()));},
+  for(const z of[-1.02,1.02]){const A=S.clone().addScaledVector(r,t0),Bt=S.clone().addScaledVector(r,t1);st.add(pret([A.x,A.y,z],[Bt.x,Bt.y,z]),pret([Bt.x,Bt.y,z],[Bt.x,0,z]),pret([A.x,.06,z],[H.x,.06,z]),pret([H.x,.06,z],[H.x,.06,z>0?.45:-.45]));}
+  st.add(pret([S.x,S.y,-1.02],[S.x,S.y,1.02]));
+  for(const k of[-1,1]){st.add(stick([S.x,S.y,k*1.02],[S.x,S.y,k*2.25]));lifeStack(st,[S.x,S.y,0],'z',k*1.22,5,.2);}
+  for(const z of[-.6,.6])st.add(box(.2,.2,.14,mat.gummy,P(H,[u,.05],[nu,.2],z).toArray()));},
 raise(st){
   st.add(man({face:'w',pos:[0,2.6,0],la:[[0,0,-.12],[-PI/2,0,0]],ra:[[0,0,.12],[-PI/2,0,0]],ll:[[-PI/2,0,-.1],[PI/2,0,0]],rl:[[-PI/2,0,.1],[PI/2,0,0]]}));
   st.add(box(1.3,1.6,.1,mat.graham,[0,2.55,-.6]));
@@ -323,14 +323,14 @@ crush(st){
 thrust(st){
   for(let i=0;i<4;i++)st.add(box(1.4,.16,1.5,mat.wafer,[-1.6,.09+i*.17,0]));
   st.add(box(.4,.4,.4,mat.sugar,[-.35,.2,0]));
-  st.add(man({face:'teeth',pos:[-.85,.86,0],basis:LYING,la:[[0,0,-.32],[0,0,0]],ra:[[0,0,.32],[0,0,0]],ll:[[0,0,-.12],[PI/2,0,0]],rl:[[0,0,.12],[PI/2,0,0]]}));
+  st.add(man({face:'n',pos:[-.85,.86,0],basis:LYING,la:[[0,0,-.32],[0,0,0]],ra:[[0,0,.32],[0,0,0]],ll:[[0,0,-.12],[PI/2,0,0]],rl:[[0,0,.12],[PI/2,0,0]]}));
   const y=1.27;st.add(stick([-.35,y,-1.45],[-.35,y,1.45]));
   const mp=sh(new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.8,16),mat.marsh));mp.rotation.x=PI/2;mp.position.set(-.35,y,0);st.add(mp);
   lifeStack(st,[-.35,y,0],'z',.98,3,.2);lifeStack(st,[-.35,y,0],'z',-.98,3,.2);},
 bench(st){
   for(const x of[-1.7,.3])for(const y of[.2,.6])st.add(box(.4,.4,.4,mat.sugar,[x,y,0]));
   st.add(box(2.6,.16,.9,mat.wafer,[-.7,.88,0]));
-  const m=man({face:'n',pos:[-.55,1.14,0],basis:LYING,la:[[-PI/2,0,-.06],[0,0,0]],ra:[[-PI/2,0,.06],[0,0,0]],ll:[[.45,0,-.1],[1.12,0,0]],rl:[[.45,0,.1],[1.12,0,0]]});st.add(m);
+  const m=man({face:'teeth',pos:[-.55,1.14,0],basis:LYING,la:[[-PI/2,0,-.06],[0,0,0]],ra:[[-PI/2,0,.06],[0,0,0]],ll:[[.45,0,-.1],[1.12,0,0]],rl:[[.45,0,.1],[1.12,0,0]]});st.add(m);
   const h=tip(st,m,'la');st.add(stick([h.x,h.y,-1.6],[h.x,h.y,1.6]));lifeStack(st,[h.x,h.y,0],'z',1.12,3);lifeStack(st,[h.x,h.y,0],'z',-1.12,3);
   for(const z of[-.92,.92])st.add(pret([h.x-.3,0,z],[h.x-.3,h.y+.35,z]),box(.32,.12,.14,mat.gummy,[h.x-.17,h.y-.18,z]));
   st.add(man({pos:[-2.65,1.65,0],rot:[0,PI/2,0],mood:'happy',la:[[-1.25,0,-.15],[0,0,0]],ra:[[-1.25,0,.15],[0,0,0]]}));},
