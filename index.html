@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChriRssy x LuRcie&#39;s GYMgerbread Ginge 😝</title>
+<meta name="claude:search" content="A cute 3D build guide, full of gym slang and falling snowflakes, for an edible gingerbread gym made of graham crackers, wafers, pretzels, Lifesavers and gummies. Spin the model and tap a station to see chubby gingerbread men on a chest fly, hip thrust, leg press, captain's chair, bench press, bicep curl and a plate rack, with the candy for each piece. Includes a shopping checklist and glue tips.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: dark gym floor, cookie + icing tones, candy-cane red accent. 3D viewer on top, station chips, one compact card, folded extras. */
+:root{--bg:#1b1512;--panel:#261d18;--line:#3b2d25;--ink:#fff3e2;--muted:#cbb59c;--accent:#ff6f9c;--ginger:#d18f52;--display:"Chewy","Comic Sans MS",cursive;--body:"Fredoka","Trebuchet MS",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.03em;margin:0;text-wrap:balance}
+.wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:0 16px 40px}
+b.s{color:var(--accent);font-weight:700}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#snow i{position:absolute;top:-20px;color:#fff;font-style:normal;opacity:.75;animation:fall linear infinite;text-shadow:0 0 6px #ffd6e6}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(360deg)}}
+:focus-visible{outline:2px solid var(--ginger);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<div class="wrap">
+
+<style>
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0 10px}
+.top{display:block!important}.top h1{font-size:clamp(28px,6vw,42px);line-height:1.05}.top .tiny{font-size:clamp(14px,3vw,21px);color:var(--muted);font-style:italic;margin:2px 0 6px}.top h1 span{color:var(--accent)}
+.top p{margin:0;color:var(--muted);font-size:14px}
+.memes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 6px}.memes .tiny{margin:0!important}.memes img{height:clamp(26px,5vw,38px);width:auto;border-radius:6px;border:1.5px solid var(--accent)}
+.view{position:relative;height:min(60vh,520px);min-height:320px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#120d0b}
+.view canvas{display:block;width:100%;height:100%;touch-action:none}
+.hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--muted);background:#1b1512cc;padding:2px 8px;border-radius:99px;pointer-events:none}
+.err{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:20px;color:var(--muted)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:thin}
+.chips button{flex:none;font:700 13px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+</style>
+<header class="top"><h1>ChriRssy x LuRcie's <span>GYMgerbread</span> Ginge 😝</h1><div class="memes"><p class="tiny">It's not typo it's <b>peak</b>.</p><img src="so-peak.jpg" alt="It's so peak meme" width="354" height="353"><img src="floating.jpg" alt="Floating blissfully in a rainbow sky with headphones" width="720" height="486"></div><p>Drag to spin, pinch or scroll to zoom. Tap a station.</p></header>
+<div class="view" id="view"><div class="err" id="err">3D needs WebGL, which this browser has turned off. The parts lists below still work.</div><span class="hint">1 cookie man ≈ 10 cm tall</span></div>
+<div class="chips" id="chips" role="toolbar" aria-label="Stations"></div>
+
+<style>
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:6px}
+.card h2{font-size:26px}.card h2 i{font-style:normal;color:var(--accent);margin-right:6px}
+.card .why{color:var(--muted);margin:2px 0 8px;font-size:14px}
+.pcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 14px;margin:0;padding:0;list-style:none}
+.pcs li{display:flex;gap:8px;align-items:center;font-size:14px}
+.sw{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid #0006}
+.pcs em{font-style:normal;color:var(--muted)}
+.card ol{margin:8px 0 0;padding-left:18px;font-size:14px}.card ol li{margin:2px 0}
+</style>
+<article class="card" id="card" aria-live="polite"></article>
+
+<style>
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:8px}
+summary{cursor:pointer;padding:10px 14px;font:22px var(--display);letter-spacing:.03em;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--accent)}details[open] summary::after{content:"–"}
+.body{padding:0 14px 12px;font-size:14px}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 14px}
+.shop label{display:flex;gap:8px;align-items:center;padding:3px 0}
+.shop input{accent-color:var(--accent);width:16px;height:16px;flex:none}
+.shop em{font-style:normal;color:var(--muted)}
+.h{font:700 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ginger);margin:10px 0 2px;grid-column:1/-1}
+.tag{font-size:10px;font-weight:700;background:#4fc38a;color:#1b1512;border-radius:4px;padding:0 4px}
+.body p{margin:6px 0;max-width:68ch}
+.body ul,.body ol{margin:6px 0;padding-left:18px}
+.warn{border-left:3px solid var(--accent);padding-left:10px}
+.src{color:var(--muted);font-size:12px}
+</style>
+<details id="dShop" open><summary>Shopping list</summary><div class="body"><div class="shop">
+<div class="h">You have</div>
+<label><input type="checkbox" id="c1"><span>Graham crackers <em>walls, pads, platforms</em></span></label>
+<label><input type="checkbox" id="c2"><span>Wafers <em>benches, seats, rests</em></span></label>
+<label><input type="checkbox" id="c3"><span>Gingerbread men <em>+3 spares for snapping</em></span></label>
+<label><input type="checkbox" id="c4"><span>Pretzel rods <em>frames, uprights</em></span></label>
+<label><input type="checkbox" id="c5"><span>Lifesavers <em>every weight plate</em></span></label>
+<label><input type="checkbox" id="c6"><span>Gummies <em>pads, grips, hooks</em></span></label>
+<label><input type="checkbox" id="c7"><span>Icing <em>decorating, small joints</em></span></label>
+<label><input type="checkbox" id="c19"><span>Icing sugar <em>homemade icing + dusting</em></span></label>
+<label><input type="checkbox" id="c20"><span>Fuzzy peach gummy <em>back pad on the ab leg raise</em></span></label>
+<div class="h">Still need</div>
+<label><input type="checkbox" id="c8"><span>Pretzel <b>sticks</b> <em>thin enough to thread Lifesavers</em></span></label>
+<label><input type="checkbox" id="c9"><span>White granulated sugar <em>1 cup, for glue</em></span></label>
+<label><input type="checkbox" id="c18"><span>2 candy canes <em>chest fly arms</em></span></label>
+<label><input type="checkbox" id="c10"><span>Sugar cubes <em>bench and seat legs</em></span></label>
+<label><input type="checkbox" id="c11"><span>Licorice laces <em>cable on the chest fly</em></span></label>
+<label><input type="checkbox" id="c12"><span>Kit Kat <em>dumbbell rack</em></span></label>
+<label><input type="checkbox" id="c13"><span>Marshmallows <em>hip thrust pad</em></span></label>
+<label><input type="checkbox" id="c14"><span>Cake board or cardboard + foil <em>about 55 × 35 cm</em></span></label>
+<label><input type="checkbox" id="c15"><span>Toothpicks <em>hidden props, pull out before eating</em></span></label>
+<div class="h">Optional</div>
+<label><input type="checkbox" id="c16"><span>Brownie or crushed Oreos <em>dark rubber floor</em></span></label>
+<label><input type="checkbox" id="c17"><span>Blue Jolly Ranchers <em>melt into a mirror wall</em></span></label>
+</div></div></details>
+
+<details id="dGlue"><summary>Glue: what to use</summary><div class="body">
+<p><b>Structure (walls, frames, benches): melted sugar.</b> Melt 1 cup white sugar in a pan on low heat until liquid. Dip an edge, press it on, and hold a few seconds. It turns into hard candy and stays put. Royal icing gets <b class=s>mogged</b>.</p>
+<p class="warn"><b>It is far hotter than boiling water.</b> Real <b class=s>cortisol spike</b> territory. Never touch it. Dip with tongs or hold the cookie by the far end, and keep a bowl of cold water nearby for fingers. Reheat on low if it thickens.</p>
+<p><b>Small joints and decorating: royal icing</b> (icing sugar + meringue powder + water). It is slower to set but easy to pipe. Use your tub icing only for decoration, since it never fully hardens.</p>
+<p><b>Make your own with icing sugar:</b></p><ul><li><b>Royal icing (glue):</b> 4 cups icing sugar + 3 tbsp meringue powder + 5 tbsp warm water, beaten stiff. Dries rock hard.</li><li><b>No meringue powder?</b> 1 pasteurized egg white + 1½ cups icing sugar + a pinch of salt + 1 tsp lemon juice, beaten to stiff peaks.</li><li><b>Quick glaze (decoration only):</b> icing sugar + a few drops of water, thick enough to pipe. It sets firm on top but stays weak, so don't trust it to hold weight.</li></ul>
+<p><b>Hot glue</b> only if nobody eats it.</p>
+<p class="src">Sources: Tasting Table, Food Republic, Leite's Culinaria, The Daily Meal, Wilton.</p>
+</div></details>
+
+<details id="dOrder"><summary>Build order</summary><div class="body"><ol>
+<li>Board + floor, then graham walls on 3 sides (melted sugar).</li>
+<li>Snap and re-glue the men's limbs into poses. Let them set flat.</li>
+<li>Tall machines first: leg press, captain's chair, chest fly.</li>
+<li>Benches, then place the men.</li>
+<li>Thread Lifesavers onto pretzel sticks, then decorate with icing.</li>
+<li>Last: sift icing sugar over everything for gym chalk and snow on the walls. <b class=s>Cozymaxxing</b>.</li>
+</ol></div></details>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const COL={graham:'#d9a45a',peach:'#f4a05a',icing:'#fff8ee',wafer:'#ecc888',pretzel:'#7a4317',life:'#f3f3ee',gummy:'#e2384a',lic:'#a3122a',sugar:'#fafafa',kitkat:'#5a321b',marsh:'#fffdf8',cane:'#e23b3b',ginger:'#b8743a'};
+const ST=[
+{id:'gym',n:'Whole gym',pos:[0,0,0]},
+{id:'fly',cam:[1.5,4.2,6.5],n:'Chest fly',pos:[-6.5,0,-3.4],why:'Seated, elbows on pads, squeeze the arms together. Pec-<b class=s>maxxing</b> so he can <b class=s>mog</b> the mirror.',
+ pcs:[['graham','Graham cracker','back pad'],['wafer','Wafer on a sugar cube','seat'],['cane','2 candy canes','swinging arms, hooked over the top beam'],['pretzel','Pretzel rods','frame + top beam'],['gummy','Gummies','elbow pads'],['wafer','Stacked wafers','weight stack'],['lic','Licorice lace','cable']],
+ steps:['Glue a sugar cube, a wafer seat on it, and a graham back pad behind.','Pretzel frame: 2 uprights and a top beam. Hang a candy cane from the beam by its hook on each side, straight end down to a gummy pad.','Snap the man at shoulders and elbows so the forearms point forward onto the pads. If one snaps wrong, don\'t <b class=s>crash out</b>: you have spares.']},
+{id:'press',cam:[0.6,5.6,5.4],n:'Leg press',pos:[-1.4,0,-3.6],why:'Lying back at 45°, pushing a sled with the feet. Quad-<b class=s>maxxing</b>. Leg day is not optional, <b class=s>unc</b>.',
+ pcs:[['pretzel','2 pretzel rods','45° rails'],['graham','Graham cracker','back rest'],['graham','Half graham','foot plate'],['life','Lifesavers on a pretzel stick','plates'],['pretzel','Pretzel rods','support frame']],
+ steps:['Glue the rails onto a 45° support (pretzel rods or a Rice Krispie wedge). Slowest joint, do it first, or you\'re <b class=s>cooked</b>.','Back rest along the low end, foot plate square to the rails at the high end.','Snap the legs at hip and knee so the feet land flat on the plate.']},
+{id:'raise',cam:[-5.8,2.4,1.6],ty:2.3,n:'Ab leg raise',pos:[3.2,0,-3.6],why:"Captain's chair: forearms on rests, knees pulled up, back on a peach. Abs, <b class=s>low-cortisol</b> edition.",
+ pcs:[['pretzel','Pretzel rods','uprights + base'],['peach','1 Maynards fuzzy peach','dome back pad, lying flat'],['graham','Half graham','backing plate'],['wafer','Wafers','forearm rests'],['gummy','Gummies','hand grips'],['sugar','Wafer on sugar cubes','step']],
+ steps:['Stand 2 uprights in thick glue on 2 floor runners, with a half graham glued between them as a backing plate.','Glue one fuzzy peach flat on the graham, rounded side out, at the height of his back. Add a wafer rest each side at elbow height.','Glue the man on: back to pad, forearms on rests, knees bent up 90°.']},
+{id:'tree',cam:[-2.4,3.2,5],n:'Plate rack',pos:[6.9,0,-3.8],why:'Where the plates live between sets. Flat stacks on short posts, so nothing tips over and nobody gets a <b class=s>cortisol spike</b>.',
+ pcs:[['graham','Half graham cracker','base, lying flat'],['pretzel','3 short pretzel sticks','posts, standing up'],['life','Lifesavers','plates, stacked flat']],
+ steps:['Glue a half graham flat on the floor.','Stand 3 pretzel-stick pieces (about 3 cm) upright on it in blobs of glue. Let them set.','Drop Lifesavers down over the posts. Gravity holds them, no glue needed.']},
+{id:'thrust',cam:[2,3.4,6.5],n:'Hip thrust',pos:[-5.4,0,2],why:'Upper back on the bench, bar on the hips, drive up. Glute-<b class=s>maxxing</b>: every rep is <b class=s>aura farming</b>.',
+ pcs:[['wafer','4 stacked wafers','bench'],['pretzel','Pretzel stick','bar'],['life','Lifesavers','plates'],['marsh','Marshmallow','hip pad'],['ginger','Gingerbread man','knees snapped to 90°']],
+ steps:['Glue the wafer stack.','Lay the man with shoulders on the bench edge. Hide a sugar cube under his hips to hold the bridge.','Rest the bar on his hips: Lifesavers on the ends, marshmallow in the middle.']},
+{id:'bench',cam:[3.4,5,4.2],n:'Bench press',pos:[-0.3,0,2],why:'Lying flat, pressing the bar up. Chest and triceps. The spotter is his <b class=s>twin</b>.',
+ pcs:[['wafer','Wafer on sugar-cube legs','bench'],['pretzel','Pretzel stick','bar'],['life','Lifesavers','plates'],['gummy','Pretzel rods + gummy hooks','rack'],['ginger','Second man','spotter']],
+ steps:['Two sugar cubes per leg, wafer on top.','Snap the lifter\'s arms at the shoulder so they point straight up; glue the bar to his hands.','Stand the spotter at the head end with a toothpick in his back. Pipe a smile: pure <b class=s>everything hallelujah</b> energy.']},
+{id:'crush',cam:[0.4,5.8,3.4],n:'Crushed',pos:[2.1,0,2.5],why:'Failed rep, no spotter. He was <b class=s>LARPing</b> as a powerlifter and now he\'s <b class=s>cooked</b>. <b class=s>The saxophones are getting louder.</b>',
+ pcs:[['ginger','Gingerbread man','whole, lying flat'],['icing','Icing','XX eyes and a frown'],['pretzel','Pretzel stick','bar'],['life','Lifesavers','3 per side']],
+ steps:['Pipe XX eyes and a frown with icing. Lay him face up on the floor, arms and legs spread.','Thread 3 Lifesavers on each end of a pretzel stick.','Rest the bar across his chest with a dot of icing so it stays.']},
+{id:'curl',cam:[1.5,3.2,7.6],ty:2.3,n:'Bicep curl',pos:[4.4,0,2],why:'Standing, elbow bent, dumbbell up to the shoulder. Biceps. Do <b class=s>6-7</b> reps, hand gesture included.',
+ pcs:[['pretzel','Short pretzel stick','dumbbell handle'],['life','2 Lifesavers per end','dumbbell weights'],['kitkat','Kit Kat','dumbbell rack'],['ginger','Gingerbread man','one elbow snapped and bent up']],
+ steps:['Snap a pretzel stick into 3 cm pieces and thread 2 Lifesavers on each end.','Snap one arm at the elbow and glue the forearm pointing up.','Glue a dumbbell into each hand and line spares up on the Kit Kat rack. Instant <b class=s>aura</b>.']}
+];
+
+/* Cards and chips */
+const chips=document.getElementById('chips'),card=document.getElementById('card');
+let go=()=>{};
+function show(i){
+  const s=ST[i];
+  chips.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  if(s.id==='gym'){card.innerHTML=`<h2>The whole gym</h2><p class="why"><b class=s>Everything hallelujah</b>: 8 stations on a board about 55 × 35 cm, with graham walls on 3 sides and the front open. Tap a station above for its pieces and steps. Every weight plate is a Lifesaver. The ab man drinks <b class=s>protein slop</b>.</p><ul class="pcs">${ST.slice(1).map((t,k)=>`<li><span class="sw" style="background:${COL.ginger}"></span>${String(k+1).padStart(2,'0')} ${t.n}</li>`).join('')}</ul>`;}
+  else card.innerHTML=`<h2><i>${String(i).padStart(2,'0')}</i>${s.n}</h2><p class="why">${s.why}</p><ul class="pcs">${s.pcs.map(([c,a,b])=>`<li><span class="sw" style="background:${COL[c]}"></span><span><b>${a}</b> <em>${b}</em></span></li>`).join('')}</ul><ol>${s.steps.map(t=>`<li>${t}</li>`).join('')}</ol>`;
+  go(i);
+}
+ST.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i?`${String(i).padStart(2,'0')} ${s.n}`:s.n;b.onclick=()=>show(i);chips.appendChild(b);});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,summary'))return;const cur=[...chips.children].findIndex(b=>b.getAttribute('aria-pressed')==='true');if(e.key==='ArrowRight')show((cur+1)%ST.length);if(e.key==='ArrowLeft')show((cur+ST.length-1)%ST.length);});
+
+/* ---------- 3D ---------- */
+function start3D(){
+const V=THREE.Vector3,view=document.getElementById('view');
+const R=new THREE.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+view.prepend(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color('#1b1512');
+const cam=new THREE.PerspectiveCamera(40,1,.1,200);cam.position.set(0,15,17);
+const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.49;ctl.minDistance=3;ctl.maxDistance=40;ctl.target.set(0,0,-.5);
+S.add(new THREE.HemisphereLight(0xfff1e0,0x3b2418,.8));
+const sun=new THREE.DirectionalLight(0xfff3e0,.95);sun.position.set(6,14,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-12,right:12,top:10,bottom:-10,near:1,far:40});sun.shadow.bias=-.0006;S.add(sun);
+
+/* textures */
+function tex(w,h,draw,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t;}
+const grahamT=tex(256,128,(g,w,h)=>{g.fillStyle='#d6a05a';g.fillRect(0,0,w,h);for(let i=0;i<1400;i++){g.fillStyle=Math.random()<.5?'#c48a45':'#e2b06c';g.fillRect(Math.random()*w,Math.random()*h,2,2);}g.fillStyle='#9c6a33';for(let x=16;x<w;x+=24)for(let y=16;y<h;y+=24)g.fillRect(x,y,4,4);g.strokeStyle='#b47f42';g.lineWidth=2;g.setLineDash([6,5]);g.beginPath();g.moveTo(w/2,0);g.lineTo(w/2,h);g.stroke();});
+const waferT=tex(128,128,(g,w,h)=>{g.fillStyle='#ecc888';g.fillRect(0,0,w,h);g.strokeStyle='#c99a55';g.lineWidth=3;for(let i=0;i<=w;i+=16){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.stroke();g.beginPath();g.moveTo(0,i);g.lineTo(w,i);g.stroke();}});
+const floorT=tex(256,256,(g,w,h)=>{g.fillStyle='#2a1a12';g.fillRect(0,0,w,h);for(let i=0;i<3000;i++){g.fillStyle=`rgba(${Math.random()<.5?'70,45,30':'15,9,6'},.6)`;g.fillRect(Math.random()*w,Math.random()*h,2,2);}},6,4);
+const caneTex=()=>tex(64,64,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle='#d8262c';for(let k=-2;k<3;k++){g.beginPath();g.moveTo(k*32,0);g.lineTo(k*32+16,0);g.lineTo(k*32+16+64,h);g.lineTo(k*32+64,h);g.fill();}});
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.75},o));
+const mat={ginger:M(COL.ginger,{roughness:.85}),icing:M('#fff8ee',{roughness:.5}),graham:M('#fff',{map:grahamT}),wafer:M('#fff',{map:waferT}),pretzel:M(COL.pretzel,{roughness:.4}),life:M(COL.life,{roughness:.45}),gummy:M(COL.gummy,{roughness:.3,transparent:true,opacity:.88}),gGreen:M('#3fbf6a',{roughness:.3,transparent:true,opacity:.88}),lic:M(COL.lic,{roughness:.35}),sugar:M(COL.sugar,{roughness:.9}),kitkat:M(COL.kitkat,{roughness:.5}),marsh:M(COL.marsh,{roughness:.95}),floor:M('#fff',{map:floorT,roughness:.95}),foil:M('#c9c9cf',{metalness:.6,roughness:.35}),mirror:M('#7fb2e5',{metalness:.4,roughness:.1,transparent:true,opacity:.55})};
+const lifeCols=['#f3f3ee','#f3f3ee','#f3f3ee','#e4423f','#f2a33a','#7cc576','#f3f3ee'];
+
+/* primitives */
+const sh=m=>{m.castShadow=m.receiveShadow=true;return m;};
+const box=(w,h,d,m,p,r)=>{const o=sh(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m));o.position.set(...p);if(r)o.rotation.set(...r);return o;};
+function rod(a,b,r,m){const A=new V(...a),B=new V(...b),d=B.clone().sub(A),L=d.length();const o=sh(new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,14),m));o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new V(0,1,0),d.normalize());return o;}
+const pret=(a,b)=>rod(a,b,.1,mat.pretzel), stick=(a,b)=>rod(a,b,.045,mat.pretzel);
+function hook(p,r){const t=caneTex();t.repeat.set(6,1);const o=sh(new THREE.Mesh(new THREE.TorusGeometry(r,.09,10,24,Math.PI),M('#fff',{map:t,roughness:.35})));o.position.set(...p);o.rotation.y=Math.PI/2;return o;}
+function cane(a,b){const L=new V(...a).distanceTo(new V(...b));const t=caneTex();t.repeat.set(1,L*2);return rod(a,b,.09,M('#fff',{map:t,roughness:.35}));}
+const lifeGeo=new THREE.TorusGeometry(.21,.105,12,28);
+function life(p,axis,c='#f3f3ee'){const o=sh(new THREE.Mesh(lifeGeo,c==='#f3f3ee'?mat.life:M(c,{roughness:.35})));o.position.set(...p);if(axis==='x')o.rotation.y=Math.PI/2;if(axis==='y')o.rotation.x=Math.PI/2;return o;}
+function lifeStack(g,c,axis,from,n,step=.2,col){for(let i=0;i<n;i++){const p=[...c];const k={x:0,y:1,z:2}[axis];p[k]=from+i*step*Math.sign(from||1);g.add(life(p,axis,col?col[i%col.length]:undefined));}}
+
+/* gingerbread man: chubby store-cookie proportions */
+const T=.28,DEP=T-.08;
+function ext(s){const g=new THREE.ExtrudeGeometry(s,{depth:DEP,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:2,curveSegments:18});g.translate(0,0,-DEP/2);return g;}
+function capsule(len,r){const s=new THREE.Shape();s.moveTo(r,0);s.absarc(0,0,r,0,Math.PI,false);s.lineTo(-r,-len);s.absarc(0,-len,r,Math.PI,2*Math.PI,false);s.lineTo(r,0);return ext(s);}
+function rrect(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return ext(s);}
+const headS=new THREE.Shape();headS.absarc(0,0,.55,0,Math.PI*2,false);
+const G={head:ext(headS),torso:rrect(1.0,1.3,.36),arm:capsule(.475,.21),leg:capsule(.575,.24)};
+const dot=(r,p,sz=.4)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),mat.icing);o.scale.z=sz;o.position.set(...p);return o;};
+function limb(par,pivot,geo,len,w,e1,e2){
+  const a=new THREE.Group();a.position.set(...pivot);a.rotation.set(...e1);par.add(a);a.add(sh(new THREE.Mesh(geo,mat.ginger)));
+  const b=new THREE.Group();b.position.set(0,-len/2,0);b.rotation.set(...e2);a.add(b);b.add(sh(new THREE.Mesh(geo,mat.ginger)));
+  if(e2.some(v=>v))b.add(dot(w*.3,[0,0,0],1));
+  for(const y of [.12,.2])b.add(box(w*.78,.03,.02,mat.icing,[0,-len/2+y,T/2+.01]));
+  const tip=new THREE.Object3D();tip.position.set(0,-len/2,0);b.add(tip);return tip;}
+function man(o){
+  const g=new THREE.Group();
+  g.add(sh(new THREE.Mesh(G.torso,mat.ginger)));const h=sh(new THREE.Mesh(G.head,mat.ginger));h.position.y=1.1;g.add(h);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.49,.025,6,40),mat.icing);ring.position.set(0,1.1,T/2+.01);g.add(ring);
+  g.add(dot(.065,[-.17,1.17,T/2+.02]),dot(.065,[.17,1.17,T/2+.02]),dot(.07,[0,.25,T/2+.02]),dot(.07,[0,-.12,T/2+.02]));
+  const arc=new THREE.Mesh(new THREE.TorusGeometry(.16,.025,6,16,Math.PI),mat.icing);
+  if(o.mood==='dead'){g.children.filter(c=>c.position.y>1.1&&c.geometry&&c.geometry.type==='SphereGeometry').forEach(c=>c.visible=false);for(const x of[-.17,.17])for(const a of[.75,-.75])g.add(box(.2,.035,.02,mat.icing,[x,1.17,T/2+.02],[0,0,a]));arc.position.set(0,.88,T/2+.01);}
+  else if(o.mood==='happy'){arc.rotation.z=Math.PI;arc.position.set(0,1.02,T/2+.01);}
+  else{arc.position.set(0,.88,T/2+.01);g.add(box(.18,.035,.02,mat.icing,[-.17,1.3,T/2+.02],[0,0,-.45]),box(.18,.035,.02,mat.icing,[.17,1.3,T/2+.02],[0,0,.45]));}
+  g.add(arc);
+  const P=Object.assign({la:[[0,0,-1],[0,0,0]],ra:[[0,0,1],[0,0,0]],ll:[[0,0,-.2],[0,0,0]],rl:[[0,0,.2],[0,0,0]]},o);
+  g.userData.tips={la:limb(g,[-.42,.38,0],G.arm,.95,.42,...P.la),ra:limb(g,[.42,.38,0],G.arm,.95,.42,...P.ra),ll:limb(g,[-.26,-.5,0],G.leg,1.15,.48,...P.ll),rl:limb(g,[.26,-.5,0],G.leg,1.15,.48,...P.rl)};
+  g.position.set(...o.pos);
+  if(o.basis)g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new V(...o.basis[0]),new V(...o.basis[1]),new V(...o.basis[2])));
+  else if(o.rot)g.rotation.set(...o.rot);
+  return g;}
+function tip(st,m,k){st.updateMatrixWorld(true);const v=new V();m.userData.tips[k].getWorldPosition(v);return st.worldToLocal(v);}
+const PI=Math.PI,LYING=[[0,0,-1],[-1,0,0],[0,1,0]];
+
+/* room */
+S.add(box(19.6,.12,12,mat.foil,[0,-.07,-.75]));
+S.add(box(18,.04,10.6,mat.floor,[0,.0,-.75]));
+const wall=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.round(L/2.1);for(let i=0;i<n;i++){const t=(i+.5)/n;S.add(box(L/n-.04,4.2,.12,mat.graham,[x0+(x1-x0)*t,2.1,z0+(z1-z0)*t],[0,-Math.atan2(z1-z0,x1-x0),0]));}};
+wall(-9,-6,9,-6);wall(-9,-6,-9,4.5);wall(9,-6,9,4.5);
+S.add(box(13,1.7,.03,mat.mirror,[0,1.25,-5.92]));
+const signs=[];
+function sign(lines,w,h,pos,ry,big){const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
+ const draw=()=>{const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);const n=lines.length,lh=c.height/n;lines.forEach((l,i)=>{let fs=lh*(big&&i===n-1?.78:.58);g.font=`${fs}px Chewy, "Comic Sans MS", cursive`;while(g.measureText(l).width>c.width*.94){fs*=.95;g.font=`${fs}px Chewy, "Comic Sans MS", cursive`;}
+  g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const y=lh*(i+.5);g.lineWidth=fs*.16;g.strokeStyle='rgba(255,150,190,.55)';g.strokeText(l,c.width/2,y+fs*.05);g.lineWidth=fs*.07;g.strokeStyle='#fff';g.strokeText(l,c.width/2,y);g.fillStyle='#fff6fa';g.fillText(l,c.width/2,y);});t.needsUpdate=true;};
+ draw();signs.push(draw);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.6,depthWrite:false}));m.position.set(...pos);m.rotation.y=ry;S.add(m);}
+sign(['In this town, everybody goes out partying except us.','HUSS HUSS HUSS.'],17,2,[0,3.12,-5.92],0,true);
+{const c=document.createElement('canvas');c.width=640;c.height=320;const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
+ const draw=()=>{const g=c.getContext('2d');g.clearRect(0,0,640,320);g.fillStyle='#fff';g.strokeStyle='#ff6f9c';g.lineWidth=10;g.beginPath();g.roundRect?g.roundRect(20,20,600,210,90):g.rect(20,20,600,210);g.fill();g.stroke();g.beginPath();g.moveTo(150,222);g.lineTo(90,305);g.lineTo(230,222);g.closePath();g.fill();g.stroke();g.fillStyle='#fff';g.fillRect(140,212,100,16);
+  g.fillStyle='#3a1f14';let fs=96;g.font=fs+'px Chewy, "Comic Sans MS", cursive';while(g.measureText('HUSS HUSS HUSS').width>520){fs-=4;g.font=fs+'px Chewy, "Comic Sans MS", cursive';}g.textAlign='center';g.textBaseline='middle';g.fillText('HUSS HUSS HUSS',320,128);t.needsUpdate=true;};
+ draw();signs.push(draw);const b=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.7),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));b.position.set(6.1,3.7,2.2);S.add(b);}
+document.fonts&&document.fonts.ready.then(()=>signs.forEach(d=>d()));
+const SN=500,sp=new Float32Array(SN*3);for(let i=0;i<SN;i++){sp[i*3]=Math.random()*24-12;sp[i*3+1]=Math.random()*12;sp[i*3+2]=Math.random()*18-10;}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const flakeT=tex(32,32,(g)=>{const r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,32,32);});
+const snowPts=new THREE.Points(sg,new THREE.PointsMaterial({size:.13,map:flakeT,transparent:true,depthWrite:false,color:0xffffff}));S.add(snowPts);
+for(const x of[-9,9])S.add(box(.14,.14,10.5,mat.icing,[x,4.22,-.75]));S.add(box(18.1,.14,.14,mat.icing,[0,4.22,-6]));
+
+const builds={
+fly(st){
+  st.add(box(.42,.42,.42,mat.sugar,[0,.21,.1]),box(1.1,.18,.9,mat.wafer,[0,.51,.15]),box(1.2,1.7,.12,mat.graham,[0,1.6,-.27]));
+  st.add(man({pos:[0,1.34,0],la:[[0,0,-PI/2],[-PI/2,0,0]],ra:[[0,0,PI/2],[-PI/2,0,0]],ll:[[-PI/2,0,-.12],[PI/2,0,0]],rl:[[-PI/2,0,.12],[PI/2,0,0]]}));
+  for(const s of[-1,1]){st.add(box(.12,.55,.4,mat.gummy,[s*.62,1.72,.32]),cane([s*.62,1.9,.32],[s*.62,3.4,.32]),hook([s*.62,3.4,-.065],.385),pret([s*.95,0,-.45],[s*.95,3.45,-.45]),pret([s*.95,.08,-.9],[s*.95,.08,.8]));}
+  st.add(pret([-1.05,3.4,-.45],[1.05,3.4,-.45]));
+  for(const x of[1.75,2.3])st.add(pret([x,0,-.3],[x,3,-.3]));st.add(pret([1.65,3,-.3],[2.4,3,-.3]));
+  for(let i=0;i<8;i++)st.add(box(.42,.15,.4,i%2?mat.wafer:mat.graham,[2.02,.09+i*.17,-.3]));st.add(box(.08,.08,.5,mat.gummy,[2.02,.7,-.1]));
+  st.add(sh(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new V(1.05,3.4,-.45),new V(1.6,3.25,-.35),new V(2.02,2.9,-.3),new V(2.02,1.45,-.3)]),24,.035,6),mat.lic)));},
+press(st){
+  const c=Math.SQRT1_2,O=new V(-1.6,.7,0),d=new V(c,c,0),n=new V(-c,c,0),Z=new V(0,0,1);
+  const at=(s,t,z=0)=>O.clone().addScaledVector(d,s).addScaledVector(n,t).addScaledVector(Z,z);
+  const q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(d,n,Z));
+  for(const z of[-.45,.45]){const a=at(-.2,-.05,z),b=at(4.3,-.05,z);st.add(pret(a.toArray(),b.toArray()));
+    const top=at(4.3,-.05,z);st.add(pret(top.toArray(),[top.x,0,z]),pret([O.x-.3,.06,z],[top.x+.2,.06,z]),pret(at(-.2,-.05,z).toArray(),[O.x-.14,0,z]));}
+  const back=box(2.2,.1,1.15,mat.graham,at(1.05,.05).toArray());back.quaternion.copy(q);st.add(back);
+  const m=man({pos:at(1.15,.3).toArray(),basis:[[0,0,-1],[-c,-c,0],[-c,c,0]],la:[[0,0,-.3],[0,0,0]],ra:[[0,0,.3],[0,0,0]],ll:[[-1.25,0,-.1],[.75,0,0]],rl:[[-1.25,0,.1],[.75,0,0]]});
+  st.add(m);
+  const F=tip(st,m,'ll').add(tip(st,m,'rl')).multiplyScalar(.5),s=F.clone().sub(O).dot(d)+.3,t=F.clone().sub(O).dot(n);
+  const plat=box(.12,1.4,1.25,mat.graham,at(s,t).toArray());plat.quaternion.copy(q);st.add(plat);
+  const pc=at(s,t-.3);st.add(stick([pc.x,pc.y,.6],[pc.x,pc.y,1.4]));lifeStack(st,[pc.x,pc.y,0],'z',.78,3);
+  for(const z of[-.62,.62])st.add(box(.18,.18,.12,mat.gummy,at(1.5,.18,z).toArray()));},
+raise(st){
+  st.add(man({pos:[0,2.6,0],la:[[0,0,-.12],[-PI/2,0,0]],ra:[[0,0,.12],[-PI/2,0,0]],ll:[[-PI/2,0,-.1],[PI/2,0,0]],rl:[[-PI/2,0,.1],[PI/2,0,0]]}));
+  st.add(box(1.3,1.6,.1,mat.graham,[0,2.55,-.6]));
+  const sugarT=tex(128,64,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle=`rgba(255,255,255,${.5+Math.random()*.5})`;g.fillStyle=Math.random()<.5?'#ffffff':'#e8d8c8';g.fillRect(Math.random()*w,Math.random()*h,1.5,1.5);}});
+  const pk=sh(new THREE.Mesh(new THREE.SphereGeometry(1,32,20),M('#f7a64e',{roughness:1,map:sugarT})));pk.scale.set(.62,.56,.2);pk.position.set(0,2.55,-.36);st.add(pk);
+  const bl=sh(new THREE.Mesh(new THREE.SphereGeometry(1,24,16),M('#ee6a58',{roughness:1,map:sugarT})));bl.scale.set(.34,.3,.2);bl.position.set(.05,2.6,-.35);st.add(bl);
+  for(const s of[-1,1]){st.add(pret([s*.85,0,-.68],[s*.85,3.7,-.68]),pret([s*.85,.08,-1.1],[s*.85,.08,1.0]),box(.6,.12,1.0,mat.wafer,[s*.58,2.21,.22]),box(.24,.3,.2,mat.gummy,[s*.58,2.42,.8]),pret([s*.85,2.21,-.68],[s*.85,2.21,-.1]));}
+  st.add(pret([-.95,3.7,-.68],[.95,3.7,-.68]),box(.4,.4,.4,mat.sugar,[0,.2,0]),box(1.1,.12,.6,mat.wafer,[0,.46,0]));},
+tree(st){
+  st.add(box(2.1,.1,1.05,mat.graham,[0,.05,0]));
+  [[-.65,6],[0,4],[.65,5]].forEach(([x,n],k)=>{st.add(stick([x,.1,0],[x,1.5,0]),dot(.1,[x,.12,0],.5));for(let i=0;i<n;i++)st.add(life([x,.21+i*.21,0],'y',lifeCols[(i+k*2)%lifeCols.length]));});},
+crush(st){
+  const m=man({pos:[0,.19,0],basis:[[1,0,0],[0,0,-1],[0,1,0]],mood:'dead',la:[[0,0,-1.75],[0,0,0]],ra:[[0,0,1.75],[0,0,0]],ll:[[0,0,-.45],[0,0,0]],rl:[[0,0,.45],[0,0,0]]});st.add(m);
+  st.add(stick([-1.2,.42,-.05],[1.2,.42,-.05]));for(const k of[-1,1])for(let i=0;i<3;i++)st.add(life([k*(.72+i*.2),.42,-.05],'x'));},
+thrust(st){
+  for(let i=0;i<4;i++)st.add(box(1.4,.16,1.5,mat.wafer,[-1.6,.09+i*.17,0]));
+  st.add(box(.4,.4,.4,mat.sugar,[-.35,.2,0]));
+  st.add(man({pos:[-.85,.86,0],basis:LYING,la:[[0,0,-.32],[0,0,0]],ra:[[0,0,.32],[0,0,0]],ll:[[0,0,-.12],[PI/2,0,0]],rl:[[0,0,.12],[PI/2,0,0]]}));
+  const y=1.27;st.add(stick([-.35,y,-1.45],[-.35,y,1.45]));
+  const mp=sh(new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.8,16),mat.marsh));mp.rotation.x=PI/2;mp.position.set(-.35,y,0);st.add(mp);
+  lifeStack(st,[-.35,y,0],'z',.98,3,.2);lifeStack(st,[-.35,y,0],'z',-.98,3,.2);},
+bench(st){
+  for(const x of[-1.7,.3])for(const y of[.2,.6])st.add(box(.4,.4,.4,mat.sugar,[x,y,0]));
+  st.add(box(2.6,.16,.9,mat.wafer,[-.7,.88,0]));
+  const m=man({pos:[-.55,1.14,0],basis:LYING,la:[[-PI/2,0,-.06],[0,0,0]],ra:[[-PI/2,0,.06],[0,0,0]],ll:[[.45,0,-.1],[1.12,0,0]],rl:[[.45,0,.1],[1.12,0,0]]});st.add(m);
+  const h=tip(st,m,'la');st.add(stick([h.x,h.y,-1.6],[h.x,h.y,1.6]));lifeStack(st,[h.x,h.y,0],'z',1.12,3);lifeStack(st,[h.x,h.y,0],'z',-1.12,3);
+  for(const z of[-.92,.92])st.add(pret([h.x-.3,0,z],[h.x-.3,h.y+.35,z]),box(.32,.12,.14,mat.gummy,[h.x-.17,h.y-.18,z]));
+  st.add(man({pos:[-2.65,1.65,0],rot:[0,PI/2,0],mood:'happy',la:[[-1.25,0,-.15],[0,0,0]],ra:[[-1.25,0,.15],[0,0,0]]}));},
+curl(st){
+  const m=man({pos:[0,1.65,0],la:[[0,0,-.18],[-2.3,0,0]],ra:[[0,0,.22],[0,0,0]]});st.add(m);
+  const dumb=(p)=>{st.add(stick([p.x-.5,p.y,p.z],[p.x+.5,p.y,p.z]));for(const k of[-1,1])for(let i=0;i<2;i++)st.add(life([p.x+k*(.28+i*.15),p.y,p.z],'x'));};
+  dumb(tip(st,m,'la'));dumb(tip(st,m,'ra'));
+  for(const x of[1.5,3.1])st.add(box(.2,.9,.5,mat.kitkat,[x,.45,0]));st.add(box(1.9,.14,.6,mat.kitkat,[2.3,.97,0]));
+  for(const x of[1.75,2.3,2.85])dumb({x,y:1.3,z:0});}
+};
+const dustT=tex(64,64,(g,w,h)=>{const r=g.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,w,h);for(let i=0;i<120;i++){g.fillStyle='rgba(255,255,255,.8)';g.fillRect(Math.random()*w,Math.random()*h,1,1);}});
+const dustM=new THREE.MeshBasicMaterial({map:dustT,transparent:true,depthWrite:false,opacity:.55});
+[[-4,.6,2.2],[1.2,-.8,1.6],[5.5,.8,1.8],[-6.8,4,1.5],[8,-2,1.2],[-2.5,-.8,2]].forEach(([x,z,r])=>{const d=new THREE.Mesh(new THREE.PlaneGeometry(r*2,r*2),dustM);d.rotation.x=-Math.PI/2;d.position.set(x,.03,z);S.add(d);});
+for(const x of[-9,9])S.add(box(.3,.03,10.5,dustM,[x,4.3,-.75]));
+const groups=[];
+ST.forEach((s,i)=>{if(!i)return;const g=new THREE.Group();g.position.set(...s.pos);S.add(g);builds[s.id](g);groups[i]=g;});
+S.traverse(o=>{if(o.isMesh){o.castShadow=o.material!==dustM;o.receiveShadow=true;}});
+
+/* camera moves */
+const views=ST.map((s,i)=>{if(!i)return{t:new V(0,.5,-.8),c:new V(0,13.5,15)};const p=new V(...s.pos);return{t:p.clone().add(new V(0,s.ty||1.5,0)),c:p.clone().add(new V(...s.cam))};});
+let goal=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+go=i=>{goal=views[i];if(reduce){cam.position.copy(goal.c);ctl.target.copy(goal.t);goal=null;}};
+ctl.addEventListener('start',()=>{goal=null;});
+function size(){const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(view);size();
+(function loop(){requestAnimationFrame(loop);if(!reduce){const a=sg.attributes.position.array;for(let i=0;i<SN;i++){a[i*3+1]-=.012+(i%7)*.002;a[i*3]+=Math.sin((a[i*3+1]+i)*.7)*.004;if(a[i*3+1]<0)a[i*3+1]=12;}sg.attributes.position.needsUpdate=true;}if(goal){cam.position.lerp(goal.c,.08);ctl.target.lerp(goal.t,.08);if(cam.position.distanceTo(goal.c)<.02)goal=null;}ctl.update();R.render(S,cam);})();
+window.__gym={S,cam,ctl,R,views,stop:()=>{goal=null}};
+}
+try{if(!window.THREE||!THREE.OrbitControls)throw new Error('three missing');start3D();}catch(e){console.error(e);document.getElementById('err').style.display='grid';}
+(()=>{const sn=document.getElementById('snow');const red=matchMedia('(prefers-reduced-motion: reduce)').matches;for(let i=0;i<44;i++){const f=document.createElement('i');f.textContent=Math.random()<.6?'❄':'•';const side=Math.max(28,(innerWidth-820)/2),x=Math.random()*side*.9;f.style.left=(Math.random()<.5?x:innerWidth-x-14)+'px';f.style.fontSize=(8+Math.random()*16)+'px';f.style.setProperty('--dx',(Math.random()*80-40)+'px');f.style.animationDuration=(9+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*20)+'s';if(red)f.style.top=Math.random()*100+'vh';sn.appendChild(f);}})();
+show(0);
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
