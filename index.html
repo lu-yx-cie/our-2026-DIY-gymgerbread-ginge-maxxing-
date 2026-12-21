@@ -6,7 +6,7 @@
 <title>ChriRssy x LuRcie&#39;s GYMgerbread Ginge 😝</title>
 <meta name="claude:search" content="A cute 3D build guide, full of gym slang and falling snowflakes, for an edible gingerbread gym made of graham crackers, wafers, pretzels, Lifesavers and gummies. Spin the model and tap a station to see chubby gingerbread men on a chest fly, hip thrust, leg press, captain's chair, bench press, bicep curl and a plate rack, with the candy for each piece. Includes a shopping checklist and glue tips.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Chewy&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Plan: dark gym floor, cookie + icing tones, candy-cane red accent. 3D viewer on top, station chips, one compact card, folded extras. */
 :root{--bg:#1b1512;--panel:#261d18;--line:#3b2d25;--ink:#fff3e2;--muted:#cbb59c;--accent:#ff6f9c;--ginger:#d18f52;--display:"Chewy","Comic Sans MS",cursive;--body:"Fredoka","Trebuchet MS",sans-serif;color-scheme:dark}
@@ -235,11 +235,13 @@ const wall=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.round(L/2.1);f
 wall(-9,-6,9,-6);wall(-9,-6,-9,4.5);wall(9,-6,9,4.5);
 S.add(box(13,1.7,.03,mat.mirror,[0,1.25,-5.92]));
 const signs=[];
-function sign(lines,w,h,pos,ry,big){const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
- const draw=()=>{const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);const n=lines.length,lh=c.height/n;lines.forEach((l,i)=>{let fs=lh*(big&&i===n-1?.78:.58);g.font=`${fs}px Chewy, "Comic Sans MS", cursive`;while(g.measureText(l).width>c.width*.94){fs*=.95;g.font=`${fs}px Chewy, "Comic Sans MS", cursive`;}
-  g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const y=lh*(i+.5);g.lineWidth=fs*.16;g.strokeStyle='rgba(255,150,190,.55)';g.strokeText(l,c.width/2,y+fs*.05);g.lineWidth=fs*.07;g.strokeStyle='#fff';g.strokeText(l,c.width/2,y);g.fillStyle='#fff6fa';g.fillText(l,c.width/2,y);});t.needsUpdate=true;};
+function sign(lines,w,h,pos,ry,big){const FONT='"Black Ops One", Impact, "Arial Black", sans-serif';const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
+ const draw=()=>{const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);const n=lines.length,lh=c.height/n;lines.forEach((l,i)=>{let fs=lh*(big&&i===n-1?.78:.58);g.font=`${fs}px ${FONT}`;while(g.measureText(l).width>c.width*.94){fs*=.95;g.font=`${fs}px ${FONT}`;}
+  g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const y=lh*(i+.5);g.lineWidth=fs*.1;g.strokeStyle='rgba(255,248,238,.9)';g.strokeText(l,c.width/2,y);g.fillStyle='#1c120d';g.fillText(l,c.width/2,y);});t.needsUpdate=true;};
  draw();signs.push(draw);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.6,depthWrite:false}));m.position.set(...pos);m.rotation.y=ry;S.add(m);}
 sign(['In this town, everybody goes out partying except us.','HUSS HUSS HUSS.'],17,2,[0,3.12,-5.92],0,true);
+sign(['NO PAIN','NO GAIN'],7,2.6,[-8.92,2.6,-.9],Math.PI/2,true);
+sign(['LOCK IN','DAWG'],7,2.6,[8.92,2.6,-.3],-Math.PI/2,true);
 {const c=document.createElement('canvas');c.width=640;c.height=320;const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
  const draw=()=>{const g=c.getContext('2d');g.clearRect(0,0,640,320);g.fillStyle='#fff';g.strokeStyle='#ff6f9c';g.lineWidth=10;g.beginPath();g.roundRect?g.roundRect(20,20,600,210,90):g.rect(20,20,600,210);g.fill();g.stroke();g.beginPath();g.moveTo(150,222);g.lineTo(90,305);g.lineTo(230,222);g.closePath();g.fill();g.stroke();g.fillStyle='#fff';g.fillRect(140,212,100,16);
   g.fillStyle='#3a1f14';let fs=96;g.font=fs+'px Chewy, "Comic Sans MS", cursive';while(g.measureText('HUSS HUSS HUSS').width>520){fs-=4;g.font=fs+'px Chewy, "Comic Sans MS", cursive';}g.textAlign='center';g.textBaseline='middle';g.fillText('HUSS HUSS HUSS',320,128);t.needsUpdate=true;};
