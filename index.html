@@ -85,6 +85,8 @@ summary::after{content:"+";color:var(--accent)}details[open] summary::after{cont
 <label><input type="checkbox" id="c6"><span>Gummies <em>pads, grips, hooks</em></span></label>
 <label><input type="checkbox" id="c7"><span>Icing <em>decorating, small joints</em></span></label>
 <label><input type="checkbox" id="c19"><span>Icing sugar <em>homemade icing + dusting</em></span></label>
+<label><input type="checkbox" id="c21"><span>Black licorice strip or fondant <em>treadmill belt</em></span></label>
+<label><input type="checkbox" id="c22"><span>Oreo or chocolate coin <em>bike flywheel</em></span></label>
 <label><input type="checkbox" id="c20"><span>Fuzzy Peach gummy <em>back pad on the ab leg raise</em></span></label>
 <div class="h">Still need</div>
 <label><input type="checkbox" id="c8"><span>Pretzel <b>sticks</b> <em>thin enough to thread Lifesavers</em></span></label>
@@ -149,7 +151,13 @@ const ST=[
  steps:['Pipe XX eyes and a frown with icing. Lay him face up on the floor, arms and legs spread.','Thread 3 Lifesavers on each end of a pretzel stick.','Rest the bar across his chest with a dot of icing so it stays.']},
 {id:'curl',cam:[1.5,3.2,7.6],ty:2.3,n:'Bicep curl',pos:[4.4,0,2],why:'<span class=p><b class=s>Sleeper build:</b> look like a <b class=s>cookie,</b> curl like a <b class=s>beast.</b> That\'s the goal ladies 💅😌.</span> Do <b class=s>6-7</b> reps, hand gesture included. Standing, elbow bent, dumbbell up to the shoulder. Biceps.',
  pcs:[['pretzel','Short pretzel stick','dumbbell handle'],['life','2 Lifesavers per end','dumbbell weights'],['kitkat','Kit Kat','dumbbell rack'],['ginger','Gingerbread man','one elbow snapped and bent up']],
- steps:['Snap a pretzel stick into 3 cm pieces and thread 2 Lifesavers on each end.','Snap one arm at the elbow and glue the forearm pointing up.','Glue a dumbbell into each hand and line spares up on the Kit Kat rack. Instant <b class=s>aura.</b>']}
+ steps:['Snap a pretzel stick into 3 cm pieces and thread 2 Lifesavers on each end.','Snap one arm at the elbow and glue the forearm pointing up.','Glue a dumbbell into each hand and line spares up on the Kit Kat rack. Instant <b class=s>aura.</b>']},
+{id:'tread',cam:[1.8,4.4,4.8],ty:1.8,n:'Treadmill',pos:[-5.2,0,-0.7],why:'<span class="p">30 min incline, <b class=s>no cookies no gingerbread,</b> <b class=s>ascend ascend ascend.</b></span> Walking uphill after lifting. Cardio is part of the plan.',
+ pcs:[['wafer','Wafer','deck'],['kitkat','Black licorice strip or fondant','belt'],['sugar','Sugar cube','incline block under the front'],['pretzel','Pretzel rods','uprights + handrails'],['kitkat','Chocolate square','console'],['ginger','Gingerbread man','legs snapped mid-stride']],
+ steps:['Glue the belt onto a wafer. Prop the front end on a sugar cube for the incline.','Glue 2 pretzel uprights at the front, handrails running back, and a chocolate square console on top.','Snap the legs at the hips into a stride and glue his feet to the belt.']},
+{id:'bike',cam:[2.3,4.6,3.6],ty:1.6,n:'Bike',pos:[6.4,0,-0.7],why:'<span class="p">Lift first, then pedal. We\'re getting <b class=s>shredded like coconut flakes.</b></span> Stationary bike: seated, pedalling, hands on the bars.',
+ pcs:[['pretzel','Pretzel rods','frame + floor feet'],['kitkat','Oreo or chocolate coin','flywheel'],['gummy','Pink gummy','seat'],['gummy','Red gummies','handlebar grips'],['pretzel','Pretzel sticks','pedal cranks'],['ginger','Gingerbread man','hips and knees snapped to sit']],
+ steps:['Glue 2 pretzel feet flat on the floor, then the seat post leaning back and the handlebar post leaning forward.','Glue the Oreo flywheel between them, a gummy seat on top and gummy grips on the bar.','Snap hips and knees so he sits on the seat with his feet on the pretzel cranks.']}
 ];
 
 /* Cards and chips */
@@ -158,7 +166,7 @@ let go=()=>{};
 function show(i){
   const s=ST[i];
   chips.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-  if(s.id==='gym'){card.innerHTML=`<h2>The whole gym</h2><p class="why">8 stations on a board about 55 × 35 cm, with graham walls on 3 sides and the front open. Tap a station above for its pieces and steps. Every weight plate is a Lifesaver. <span class="p pi">Everybody here drinks <b class=s>gingerbread-flavoured protein slop.</b></span></p><ul class="pcs">${ST.slice(1).map((t,k)=>`<li><span class="sw" style="background:${COL.ginger}"></span>${String(k+1).padStart(2,'0')} ${t.n}</li>`).join('')}</ul>`;}
+  if(s.id==='gym'){card.innerHTML=`<h2>The whole gym</h2><p class="why">10 stations on a board about 55 × 35 cm, with graham walls on 3 sides and the front open. Tap a station above for its pieces and steps. Every weight plate is a Lifesaver. <span class="p pi">Everybody here drinks <b class=s>gingerbread-flavoured protein slop.</b></span></p><ul class="pcs">${ST.slice(1).map((t,k)=>`<li><span class="sw" style="background:${COL.ginger}"></span>${String(k+1).padStart(2,'0')} ${t.n}</li>`).join('')}</ul>`;}
   else card.innerHTML=`<h2><i>${String(i).padStart(2,'0')}</i>${s.n}</h2><p class="why">${s.why}</p><ul class="pcs">${s.pcs.map(([c,a,b])=>`<li><span class="sw" style="background:${COL[c]}"></span><span><b>${a}</b> <em>${b}</em></span></li>`).join('')}</ul><ol>${s.steps.map(t=>`<li>${t}</li>`).join('')}</ol>`;
   go(i);
 }
@@ -227,7 +235,7 @@ function man(o){
   g.userData.tips={la:limb(g,[-.42,.38,0],G.arm,.95,.42,...P.la),ra:limb(g,[.42,.38,0],G.arm,.95,.42,...P.ra),ll:limb(g,[-.26,-.5,0],G.leg,1.15,.48,...P.ll),rl:limb(g,[.26,-.5,0],G.leg,1.15,.48,...P.rl)};
   g.position.set(...o.pos);
   if(o.basis)g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new V(...o.basis[0]),new V(...o.basis[1]),new V(...o.basis[2])));
-  else if(o.rot)g.rotation.set(...o.rot);
+  else if(o.rot){if(o.order)g.rotation.order=o.order;g.rotation.set(...o.rot);}
   return g;}
 function tip(st,m,k){st.updateMatrixWorld(true);const v=new V();m.userData.tips[k].getWorldPosition(v);return st.worldToLocal(v);}
 const PI=Math.PI,LYING=[[0,0,-1],[-1,0,0],[0,1,0]];
@@ -315,7 +323,28 @@ curl(st){
   const dumb=(p)=>{st.add(stick([p.x-.5,p.y,p.z],[p.x+.5,p.y,p.z]));for(const k of[-1,1])for(let i=0;i<2;i++)st.add(life([p.x+k*(.28+i*.15),p.y,p.z],'x'));};
   dumb(tip(st,m,'la'));dumb(tip(st,m,'ra'));
   for(const x of[1.5,3.1])st.add(box(.2,.9,.5,mat.kitkat,[x,.45,0]));st.add(box(1.9,.14,.6,mat.kitkat,[2.3,.97,0]));
-  for(const x of[1.75,2.3,2.85])dumb({x,y:1.3,z:0});}
+  for(const x of[1.75,2.3,2.85])dumb({x,y:1.3,z:0});},
+tread(st){
+  const th=.2,dk=new THREE.Group();dk.position.set(0,.42,0);dk.rotation.z=th;st.add(dk);
+  dk.add(box(3.2,.12,1.1,mat.wafer,[0,0,0]),box(3.0,.05,.95,M('#151012',{roughness:.6}),[0,.085,0]));
+  for(const z of[-.42,.42])for(const x of[-1.5,1.5])st.add(box(.16,.1,.16,M('#4aa3df',{roughness:.3}),[x*Math.cos(th),.33+x*Math.sin(th)-.06,z]));
+  st.add(box(.42,.42,.42,mat.sugar,[1.3,.21,0]));
+  const fx=1.45*Math.cos(th),fy=.42+1.45*Math.sin(th);
+  for(const z of[-.55,.55]){st.add(pret([fx,fy,z],[fx-.15,2.7,z]),pret([fx-.12,2.3,z],[-.5,2.3,z]));}
+  const con=box(.14,.62,1.2,mat.kitkat,[fx-.1,2.85,0]);con.rotation.z=.35;st.add(con);
+  const m=man({pos:[-.25,2.05,0],rot:[0,PI/2,0],la:[[.55,0,-.15],[-.4,0,0]],ra:[[-.55,0,.15],[-.5,0,0]],ll:[[-.45,0,-.05],[.25,0,0]],rl:[[.5,0,.05],[.1,0,0]]});st.add(m);},
+bike(st){
+  st.add(pret([-.55,.06,-.6],[-.55,.06,.6]),pret([.65,.06,-.6],[.65,.06,.6]),pret([-.55,.08,0],[.65,.08,0]));
+  st.add(pret([-.3,.08,0],[-.5,1.45,0]),pret([.4,.08,0],[.85,1.95,0]));
+  const fw=sh(new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.16,32),mat.kitkat));fw.rotation.x=PI/2;fw.position.set(.2,.7,0);st.add(fw);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.4,.025,6,40),mat.icing);ring.position.set(.2,.7,.09);st.add(ring);
+  const seat=sh(new THREE.Mesh(new THREE.ConeGeometry(.32,.25,3),M('#ff8fb0',{roughness:.3,transparent:true,opacity:.92})));seat.rotation.set(0,0,PI);seat.scale.set(1.3,1,.9);seat.position.set(-.52,1.58,0);st.add(seat);
+  const m=man({pos:[-.55,2.25,0],rot:[.3,PI/2,0],order:'YXZ',la:[[-1.15,0,-.12],[0,0,0]],ra:[[-1.15,0,.12],[0,0,0]],ll:[[-1.05,0,-.06],[1.35,0,0]],rl:[[-1.2,0,.06],[1.6,0,0]]});st.add(m);
+  const hl=tip(st,m,'la'),hr=tip(st,m,'ra'),fl=tip(st,m,'ll'),fr=tip(st,m,'rl');
+  st.add(pret([.85,1.95,0],[hl.x,hl.y,0]),pret([hl.x,hl.y,hl.z-.25],[hr.x,hr.y,hr.z+.25]));
+  for(const h of[hl,hr])st.add(box(.18,.18,.22,mat.gummy,[h.x,h.y,h.z+(h.z>0?.28:-.28)]));
+  for(const f of[fl,fr])st.add(stick([.2,.7,f.z>0?.1:-.1],[f.x,f.y-.18,f.z]),box(.3,.05,.22,mat.gummy,[f.x,f.y-.24,f.z]));
+  const knob=sh(new THREE.Mesh(new THREE.SphereGeometry(.12,12,10),mat.gummy));knob.position.set(.85,2.0,0);st.add(knob);}
 };
 const dustT=tex(64,64,(g,w,h)=>{const r=g.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,w,h);for(let i=0;i<120;i++){g.fillStyle='rgba(255,255,255,.8)';g.fillRect(Math.random()*w,Math.random()*h,1,1);}});
 const dustM=new THREE.MeshBasicMaterial({map:dustT,transparent:true,depthWrite:false,opacity:.55});
